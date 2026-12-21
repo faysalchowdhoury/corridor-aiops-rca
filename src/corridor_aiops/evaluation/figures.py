@@ -977,7 +977,7 @@ def _localization_and_context(figure_dir: Path, summary: dict[str, Any]) -> None
         0.01,
         -0.05,
         "Blue labels: unsupervised or one-class; green labels: supervised. LOAO trains on one "
-        "attack archive and tests on the other; n/e marks NOT_EVALUABLE contexts.",
+        "attack archive and tests on the other; n/e marks contexts that are not evaluable.",
         fontsize=6.6,
         color=MUTED,
     )

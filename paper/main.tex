@@ -26,6 +26,10 @@
 \renewcommand{\topfraction}{0.95}
 \renewcommand{\textfraction}{0.05}
 \renewcommand{\floatpagefraction}{0.7}
+\makeatletter
+\setlength{\floatsep}{12pt}\setlength{\intextsep}{12pt}\setlength{\textfloatsep}{12pt}
+\setlength{\@fptop}{0pt}\setlength{\@fpsep}{12pt}\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
 
 \input{../results/results_macros.tex}
 \input{../results/reproduction_macros.tex}
@@ -175,7 +179,7 @@ Each stochastic model is trained with \ResSeeds{} seeds, and tables report the m
 Because that bootstrap conditions on one training seed, we repeat it once per seed, each time with that seed's test scores and validation-selected thresholds. Every repetition uses the same bootstrap random seed, so all training seeds are scored on identical cluster resamples and differences between repetitions reflect model fitting alone. We call a paired comparison stable when its 95\% interval lies above zero, below zero, or across zero for every seed. Bootstrap replicates are resamples of one fixed set of test senders, not independent experiments. They quantify sender-sampling uncertainty conditional on this scenario and do not replace the seed variability above. The per-seed scores are regenerated with the benchmark code, saved, and checked against the reported per-seed metrics before use. For each comparison we also report descriptive effect sizes. These are the seed-level paired difference (Transformer minus model on the full test split), its standardized form $d_z$ (mean over seed standard deviation), and the mean fraction of bootstrap replicates that favor the Transformer. Percentile intervals from a cluster bootstrap are approximate when the minority class is concentrated in relatively few clusters. With \ResSeeds{} seeds, $d_z$ is imprecise, and it becomes very large whenever seed variance is near zero.
 
 \subsubsection{Generalization and Ablation Protocols}
-LOAO trains and selects thresholds on one archive's official train and validation splits and tests on the other archive's official test split, in both directions. Each evaluated subset contains exactly one attack category, so holding out an attack type also removes its whole file. LOAO therefore varies attack semantics and archive-specific simulation-generation effects together and cannot separate them. Normalization is fit on source data only. A direction is marked \texttt{NOT\_EVALUABLE} if any partition lacks both classes or the feature schemas differ. The sender-disjoint holdout partitions all bare \texttt{source\_id} values across both archives and all official splits 60/20/20. It orders them by a salted SHA-256 within attacker and non-attacker strata, which guarantees zero composite overlap. Because it pools the official time splits, it tests unseen senders rather than future time. The chronological holdout tests future time instead. Within each archive, messages are ordered by simulator receive time and split 60/20/20 at timestamp boundaries. Every training message thus precedes every validation message, which precedes every test message, and no timestamp is shared. The official splits come from separately simulated periods whose clocks overlap, so each chronological partition pools several official splits. Windows are still computed from past messages of the same official split.
+LOAO trains and selects thresholds on one archive's official train and validation splits and tests on the other archive's official test split, in both directions. Each evaluated subset contains exactly one attack category, so holding out an attack type also removes its whole file. LOAO therefore varies attack semantics and archive-specific simulation-generation effects together and cannot separate them. Normalization is fit on source data only. A direction is excluded as not evaluable if any partition lacks both classes or the feature schemas differ. The sender-disjoint holdout partitions all bare \texttt{source\_id} values across both archives and all official splits 60/20/20. It orders them by a salted SHA-256 within attacker and non-attacker strata, which guarantees zero composite overlap. Because it pools the official time splits, it tests unseen senders rather than future time. The chronological holdout tests future time instead. Within each archive, messages are ordered by simulator receive time and split 60/20/20 at timestamp boundaries. Every training message thus precedes every validation message, which precedes every test message, and no timestamp is shared. The official splits come from separately simulated periods whose clocks overlap, so each chronological partition pools several official splits. Windows are still computed from past messages of the same official split.
 
 Both archives replay one vehicle population. We therefore audit exact overlap of their non-malicious records at four levels. These are the broadcast key (\texttt{sender\_id}, \texttt{messageID}, \texttt{sendTime}), the retained receive record (\texttt{sender\_id}, \texttt{rcvTime}), the bare \texttt{source\_id}, and the hash of the $L=10$ model-input window. The sender-disjoint deduplicated LOAO then removes this overlap from transfer. Bare \texttt{source\_id} values are split in half by a salted SHA-256 order within attacker-ever and never-attacker strata. One half may appear only in the source archive's training and validation splits, the other only in the target archive's test split. Normalization, all detectors for every seed, and validation-F1 thresholds are fit on the source side only.
 
@@ -250,7 +254,7 @@ Table~\ref{tab:operating} reports matched false-alarm operating points. Its prim
 \subsection{Attack-Type and Sender Generalization}
 Table~\ref{tab:generalization} and Figure~\ref{fig:context} report per-attack slices, LOAO, the sender-disjoint holdout, and the chronological holdout. It lists four representative detectors with F1 and low-FAR recall: the unsupervised detector and the two supervised baselines with the highest mean validation AUROC, plus the Tabular Transformer. Figure~\ref{fig:context}a gives AUROC for all nine, and every metric for every detector is in \texttt{results/benchmark\_summary.json} and \texttt{results/seed\_metrics.csv}. Within the pooled models, \texttt{dosAttack} is nearly separable (Tabular Transformer AUROC \ResDoSOnlyTabTransformerAUROC), while \texttt{dataReplay} is harder (\ResReplayOnlyTabTransformerAUROC) and the robust rules, isolation forest, and one-class SVM are near chance on it (Figure~\ref{fig:context}a).
 
-In Figure~\ref{fig:context}a, blue cells mark AUROC above chance and orange cells mark AUROC below 0.5, where attacker messages are ranked below non-malicious ones. Every orange cell lies in the two LOAO columns. Performance does not transfer across attack types. Trained on \texttt{dataReplay} and tested on \texttt{dosAttack}, logistic regression and histogram gradient boosting rank attacker messages below non-malicious ones (AUROC \ResLOAOReplayToDoSLogRegAUROC{} and \ResLOAOReplayToDoSHGBAUROC). The Tabular Transformer varies strongly across seeds (\ResLOAOReplayToDoSTabTransformerAUROC). Random forest keeps AUROC \ResLOAOReplayToDoSRandomForestAUROC{} but reaches F1 of only \ResLOAOReplayToDoSRandomForestFOne{} at its source-calibrated threshold. Only the MLP (\ResLOAOReplayToDoSMLPAUROC) and the unsupervised detectors, which never saw attacker labels, keep high AUROC in this direction. In the reverse direction, the highest supervised AUROC is \ResLOAODoSToReplaySupMaxAUROC{} (for example, Tabular Transformer \ResLOAODoSToReplayTabTransformerAUROC, MLP \ResLOAODoSToReplayMLPAUROC). The LSTM autoencoder retains the highest AUROC (\ResLOAODoSToReplayLSTMAEAUROC), but its source-calibrated threshold yields F1 of only \ResLOAODoSToReplayLSTMAEFOne. Both directions had both classes in every partition and identical feature schemas, so neither was marked \texttt{NOT\_EVALUABLE}.
+In Figure~\ref{fig:context}a, blue cells mark AUROC above chance and orange cells mark AUROC below 0.5, where attacker messages are ranked below non-malicious ones. Every orange cell lies in the two LOAO columns. Performance does not transfer across attack types. Trained on \texttt{dataReplay} and tested on \texttt{dosAttack}, logistic regression and histogram gradient boosting rank attacker messages below non-malicious ones (AUROC \ResLOAOReplayToDoSLogRegAUROC{} and \ResLOAOReplayToDoSHGBAUROC). The Tabular Transformer varies strongly across seeds (\ResLOAOReplayToDoSTabTransformerAUROC). Random forest keeps AUROC \ResLOAOReplayToDoSRandomForestAUROC{} but reaches F1 of only \ResLOAOReplayToDoSRandomForestFOne{} at its source-calibrated threshold. Only the MLP (\ResLOAOReplayToDoSMLPAUROC) and the unsupervised detectors, which never saw attacker labels, keep high AUROC in this direction. In the reverse direction, the highest supervised AUROC is \ResLOAODoSToReplaySupMaxAUROC{} (for example, Tabular Transformer \ResLOAODoSToReplayTabTransformerAUROC, MLP \ResLOAODoSToReplayMLPAUROC). The LSTM autoencoder retains the highest AUROC (\ResLOAODoSToReplayLSTMAEAUROC), but its source-calibrated threshold yields F1 of only \ResLOAODoSToReplayLSTMAEFOne. Both directions had both classes in every partition and identical feature schemas, so neither was excluded as not evaluable.
 
 \begin{table}[H]
 \centering
@@ -375,7 +379,7 @@ Future work should close two limits. It should rerun the pipeline on field BSM t
 \section{Supplementary Details}\label{sec:appendix}
 This appendix collects the supporting tables for Sections~\ref{sec:official} to~\ref{sec:multi}: operating points and threshold rules (Tables~\ref{tab:operating} and~\ref{tab:thresholds}), seen and unseen senders with the sender-disjoint holdout (\ref{tab:senderoverlap}), feature directions and confusion counts (\ref{tab:features} and~\ref{tab:confusion}), the message-corroborated subgroups and the deduplicated LOAO (\ref{tab:subgroups} and~\ref{tab:dedup}), the ablations (\ref{tab:ablation}), the per-attack feature signatures (\ref{tab:signatures}), and the absolute-coordinate control (\ref{tab:coordcontrol}).
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Matched false-alarm operating points (mean $\pm$ standard deviation over \ResSeeds{} training seeds).}
 \label{tab:operating}
@@ -385,21 +389,21 @@ This appendix collects the supporting tables for Sections~\ref{sec:official} to~
 }
 \end{table}
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Threshold procedures on the official test split (means over \ResSeeds{} training seeds).}
 \label{tab:thresholds}
 {\tabstyle\input{../results/results_threshold_procedures.tex}}
 \end{table}
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Sender familiarity on the official test split and the sender-disjoint holdout (seed means).}
 \label{tab:senderoverlap}
 {\tabstyle\input{../results/results_sender_overlap.tex}}
 \end{table}
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Feature signatures by attack category on the official training split; $^\dagger$ marks reversed direction.}
 \label{tab:features}
@@ -409,7 +413,7 @@ This appendix collects the supporting tables for Sections~\ref{sec:official} to~
 }
 \end{table}
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Within-attack AUROC with and without absolute coordinates, mean of 3 seeds.}
 \label{tab:coordcontrol}
@@ -429,28 +433,7 @@ Attack & Invariant & + absolute & Invariant & + absolute \\
 }
 \end{table}
 
-\begin{table}[htbp]
-\centering
-\caption{Precision, recall, FAR, and confusion counts at validation-selected maximum-F1 thresholds (seed means).}
-\label{tab:confusion}
-{\tabstyle\input{../results/results_loao_confusion.tex}}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\caption{Message-corroborated against state-matching attacker records for all detectors (seed means).}
-\label{tab:subgroups}
-{\tabstyle\input{../results/results_loao_subgroups.tex}}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\caption{Standard against sender-disjoint deduplicated LOAO (mean over \ResSeeds{} training seeds).}
-\label{tab:dedup}
-{\tabstyle\input{../results/results_loao_dedup.tex}}
-\end{table}
-
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Feature and temporal ablations on the official split (mean $\pm$ standard deviation over seeds).}
 \label{tab:ablation}
@@ -460,7 +443,28 @@ Attack & Invariant & + absolute & Invariant & + absolute \\
 }
 \end{table}
 
-\begin{table}[htbp]
+\begin{table}[H]
+\centering
+\caption{Precision, recall, FAR, and confusion counts at validation-selected maximum-F1 thresholds (seed means).}
+\label{tab:confusion}
+{\tabstyle\input{../results/results_loao_confusion.tex}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Message-corroborated against state-matching attacker records for all detectors (seed means).}
+\label{tab:subgroups}
+{\tabstyle\input{../results/results_loao_subgroups.tex}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Standard against sender-disjoint deduplicated LOAO (mean over \ResSeeds{} training seeds).}
+\label{tab:dedup}
+{\tabstyle\input{../results/results_loao_dedup.tex}}
+\end{table}
+
+\begin{table}[H]
 \centering
 \caption{Best two single features per attack, as direction-free AUROC on the target sender half.}
 \label{tab:signatures}
