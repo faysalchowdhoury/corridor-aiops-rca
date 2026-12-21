@@ -316,7 +316,7 @@ Table~\ref{tab:multiattack} shows the AUROC on each held-out attack when the det
 
 Failures cluster by attack and not by detector. Even when the best supervised detector is chosen for each attack on the test data, which is an optimistic upper bound, \MABestSupLtSeventy{} attacks stay below 0.7 and \MABestSupLtHalf{} stay below 0.5. The four attacks below 0.7 are constant position offset, position mirroring, reversed heading, and time delay. Grouped by the official category, the mean AUROC of the best labeled detector is \MACatSpd{} for speed attacks, \MACatMulti{} for multi-parameter attacks, \MACatAcc{} for acceleration attacks, and \MACatPos{} for position attacks. The heading and timing categories each hold one attack, so their values of \MACatHead{} and \MACatTime{} describe single attacks. Position is the mixed category, because the random offset is nearly separable while the constant offset and the mirroring are not.
 
-\begin{figure}[tp]
+\begin{figure}[!ht]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/fig6_multi_attack.pdf}
 \caption{(a) Random-forest AUROC when training on the row attack and testing on the column attack. (b) Leave-one-attack-out AUROC for four detectors.}
@@ -375,7 +375,7 @@ Future work should close two limits. It should rerun the pipeline on field BSM t
 \section{Supplementary Details}\label{sec:appendix}
 This appendix collects the supporting tables for Sections~\ref{sec:official} to~\ref{sec:multi}: operating points and threshold rules (Tables~\ref{tab:operating} and~\ref{tab:thresholds}), seen and unseen senders with the sender-disjoint holdout (\ref{tab:senderoverlap}), feature directions and confusion counts (\ref{tab:features} and~\ref{tab:confusion}), the message-corroborated subgroups and the deduplicated LOAO (\ref{tab:subgroups} and~\ref{tab:dedup}), the ablations (\ref{tab:ablation}), the per-attack feature signatures (\ref{tab:signatures}), and the absolute-coordinate control (\ref{tab:coordcontrol}).
 
-\begin{table}[tbp]
+\begin{table}[htbp]
 \centering
 \caption{Matched false-alarm operating points (mean $\pm$ standard deviation over \ResSeeds{} training seeds).}
 \label{tab:operating}
@@ -385,21 +385,21 @@ This appendix collects the supporting tables for Sections~\ref{sec:official} to~
 }
 \end{table}
 
-\begin{table}[tbp]
+\begin{table}[htbp]
 \centering
 \caption{Threshold procedures on the official test split (means over \ResSeeds{} training seeds).}
 \label{tab:thresholds}
 {\tabstyle\input{../results/results_threshold_procedures.tex}}
 \end{table}
 
-\begin{table}[tbp]
+\begin{table}[htbp]
 \centering
 \caption{Sender familiarity on the official test split and the sender-disjoint holdout (seed means).}
 \label{tab:senderoverlap}
 {\tabstyle\input{../results/results_sender_overlap.tex}}
 \end{table}
 
-\begin{table}[tbp]
+\begin{table}[htbp]
 \centering
 \caption{Feature signatures by attack category on the official training split; $^\dagger$ marks reversed direction.}
 \label{tab:features}
@@ -409,7 +409,7 @@ This appendix collects the supporting tables for Sections~\ref{sec:official} to~
 }
 \end{table}
 
-\begin{table}[tbp]
+\begin{table}[htbp]
 \centering
 \caption{Within-attack AUROC with and without absolute coordinates, mean of 3 seeds.}
 \label{tab:coordcontrol}
@@ -429,28 +429,28 @@ Attack & Invariant & + absolute & Invariant & + absolute \\
 }
 \end{table}
 
-\begin{table}[tbp]
+\begin{table}[htbp]
 \centering
 \caption{Precision, recall, FAR, and confusion counts at validation-selected maximum-F1 thresholds (seed means).}
 \label{tab:confusion}
 {\tabstyle\input{../results/results_loao_confusion.tex}}
 \end{table}
 
-\begin{table}[tbp]
+\begin{table}[htbp]
 \centering
 \caption{Message-corroborated against state-matching attacker records for all detectors (seed means).}
 \label{tab:subgroups}
 {\tabstyle\input{../results/results_loao_subgroups.tex}}
 \end{table}
 
-\begin{table}[tbp]
+\begin{table}[htbp]
 \centering
 \caption{Standard against sender-disjoint deduplicated LOAO (mean over \ResSeeds{} training seeds).}
 \label{tab:dedup}
 {\tabstyle\input{../results/results_loao_dedup.tex}}
 \end{table}
 
-\begin{table}[tbp]
+\begin{table}[htbp]
 \centering
 \caption{Feature and temporal ablations on the official split (mean $\pm$ standard deviation over seeds).}
 \label{tab:ablation}
@@ -460,7 +460,7 @@ Attack & Invariant & + absolute & Invariant & + absolute \\
 }
 \end{table}
 
-\begin{table}[tbp]
+\begin{table}[htbp]
 \centering
 \caption{Best two single features per attack, as direction-free AUROC on the target sender half.}
 \label{tab:signatures}
@@ -489,6 +489,7 @@ Attack & Best feature & AUROC & Second feature & AUROC \\
 }
 \end{table}
 
+\FloatBarrier
 \reftitle{References}
 \externalbibliography{yes}
 \bibliography{references}
