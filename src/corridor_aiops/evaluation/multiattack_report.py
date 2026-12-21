@@ -177,7 +177,7 @@ def write_report(results_dir: Path, paper_dir: Path, figures_dir: Path) -> dict:
             if not np.isnan(grid[i, j]):
                 ax[0].text(j, i, f"{grid[i, j]*100:.0f}", ha="center", va="center", fontsize=7,
                            color="white" if grid[i, j] < 0.2 or grid[i, j] > 0.85 else "black")
-    cb = fig.colorbar(im, ax=ax[0], fraction=0.046, pad=0.02)
+    cb = fig.colorbar(im, ax=ax[0], fraction=0.046, pad=0.02, shrink=0.5)
     cb.set_label("AUROC (0.5 = chance)")
     y = np.arange(len(attacks))
     show = [m for m in ("random_forest", "hist_gradient_boosting", "tabular_transformer", "one_class_svm") if m in models]
