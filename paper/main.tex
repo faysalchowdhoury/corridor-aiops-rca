@@ -18,6 +18,8 @@
 
 \usepackage{adjustbox}
 \usepackage{placeins}
+\usepackage{textcomp}
+\newcommand{\tabstyle}{\fontfamily{ptm}\selectfont\fontsize{7.5}{9}\selectfont\setlength{\tabcolsep}{2pt}\def\pm{\text{\textpm}}\let\texttt\textrm}
 \newlength{\relatedcolw}
 \setlength{\emergencystretch}{3em}
 \setcounter{topnumber}{3}
@@ -67,11 +69,11 @@ $^{2}$ \quad Civil Engineering Department, Faculty of Engineering, University of
 \begin{document}
 
 \section{Introduction}
-Connected-vehicle networks are cyber-physical transportation systems in which vehicles, roadside units, and operators depend on the same broadcast messages. Misbehavior detection is the monitoring subsystem that protects this exchange, so its evaluation is a question of systems methodology: a detector is useful only if its reported performance predicts behavior under conditions that the training data did not cover.
+Connected-vehicle networks are cyber-physical transportation systems in which vehicles, roadside units, and operators depend on the same broadcast messages. Misbehavior detection is the monitoring subsystem that protects this exchange. Evaluating it is a question of systems methodology, because a detector is useful only if its reported performance predicts behavior beyond the training data.
 
 Connected-vehicle deployments broadcast basic safety messages (BSMs) that neighboring vehicles and roadside units consume without independent verification of the sender's physical state. A sender that replays stale messages or floods the channel can therefore degrade cooperative awareness even when its cryptographic credentials are valid. Misbehavior detection addresses this gap by scoring the plausibility of received messages and senders \cite{vanderheijden2019survey}.
 
-Detectors are commonly trained and tested on the same attack catalog, where high scores are easy to reach. Three questions decide whether such scores are usable. Does the reported uncertainty reflect both the dependence between messages from one sender and the choice of training seed? Do detectors transfer to an unseen scenario and to an unseen attack category? And do thresholds set on validation data hold a false-alarm budget on later data? Existing resources standardize data and simulation but leave these questions to each study (Section~\ref{sec:related}). This paper answers them on VeReMi NextGen \cite{veremi2026,hermann2026veremi}, the public release with official splits and per-message attacker labels, and finds that ranking quality transfers across senders, time, and area while attack knowledge transfers only for some attack types.
+Detectors are commonly trained and tested on the same attack catalog, where high scores are easy to reach. Three questions decide whether such scores are usable. Does the reported uncertainty reflect both the dependence between messages from one sender and the choice of training seed? Do detectors transfer to an unseen scenario and to an unseen attack category? And do thresholds set on validation data hold a false-alarm budget on later data? Existing resources standardize data and simulation but leave these questions to each study (Section~\ref{sec:related}). This paper answers them on VeReMi NextGen \cite{veremi2026,hermann2026veremi}, the public release with official splits and per-message attacker labels. It finds that ranking quality transfers across senders, time, and area, while attack knowledge transfers only for some attack types.
 
 The evidence is simulated by construction. Two attack categories of the InTAS highway 2 release, \texttt{dataReplay} and \texttt{dosAttack}, form the main benchmark, and an extension covers all \MANAttacks{} attack categories that the release publishes for that area. We use the urban area at the same low density as a held-out scenario, which tests cross-area transfer within the same simulation setup and not external validation. The release has no field incidents, causal root-cause annotations, or synchronized operational logs. We therefore restrict the claims to simulated, attacker-labeled, message-level V2X attack detection and to retrospective sender ranking. This is an evaluation study, not a deployed AIOps or root-cause system, and it makes no claim about readiness for field use.
 
@@ -81,7 +83,7 @@ The paper makes seven contributions:
 \item A sender-cluster evaluation protocol. Clusters use the composite key (\texttt{corridor\_id}, \texttt{source\_id}), which corrects a cross-archive identifier collision affecting every test sender. Training-seed variability is reported separately from bootstrap intervals, and the bootstrap is repeated for every seed (Table~\ref{tab:seedboot}).
 \item A benchmark that separates unsupervised or one-class detectors from supervised detectors and reports matched false-alarm operating points.
 \item Leave-one-attack-type-out (LOAO), strict sender-disjoint, and held-out-scenario generalization tests (Tables~\ref{tab:generalization} and~\ref{tab:heldout}). Five controlled feature and temporal ablations and measured second-run and clean-checkout reproduction audits complete the benchmark.
-\item A diagnosis of the LOAO reversal. It distinguishes attack-specific features, benign shift, label structure, and cross-archive benign duplication, and it includes a sender-disjoint deduplicated LOAO with zero shared senders and messages (Tables~\ref{tab:features}, \ref{tab:confusion}, \ref{tab:subgroups}, and~\ref{tab:dedup}; Figure~\ref{fig:attack}a).
+\item A diagnosis of the LOAO reversal. It distinguishes attack-specific features, benign shift, label structure, and cross-archive benign duplication. The diagnosis includes a sender-disjoint deduplicated LOAO with zero shared senders and messages (Tables~\ref{tab:features}, \ref{tab:confusion}, \ref{tab:subgroups}, and~\ref{tab:dedup}; Figure~\ref{fig:attack}a).
 \item Leave-one-attack-out tests over all \MANAttacks{} published highway 2 attacks and a pairwise transfer matrix, both under sender-disjoint halves (Section~\ref{sec:multi} and Figure~\ref{fig:multi}).
 \item Chronological, matched-representation, and threshold-procedure controls. They test whether the conclusions depend on the official split, on input length, or on how thresholds are chosen (Tables~\ref{tab:generalization}, \ref{tab:ablation}, and~\ref{tab:thresholds}).
 \end{enumerate}
@@ -102,7 +104,7 @@ Table~\ref{tab:related} compares these resources with the present study on six p
 \centering
 \caption{Representative VeReMi-family resources compared with the present study; $^\dagger$ marks a statement about a predecessor dataset.}
 \label{tab:related}
-{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+{\tabstyle\renewcommand{\arraystretch}{1.1}
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
 Study and role & Data and attacks & Splits and sender overlap & Seeds, uncertainty, and cross-attack transfer & Ground truth and operating points \\
@@ -199,10 +201,10 @@ Table~\ref{tab:main} separates the two supervision regimes; its FAR column is th
 \centering
 \caption{Official VeReMi test split: mean $\pm$ standard deviation over \ResSeeds{} training seeds; thresholds maximize validation F1.}
 \label{tab:main}
-{\footnotesize
-\begin{adjustbox}{max width=\textwidth}
+{\tabstyle
+
 \input{../results/results_table.tex}
-\end{adjustbox}}
+}
 \end{table}
 
 Matched false-alarm operating points (Table~\ref{tab:operating}) widen the gap between regimes. Their primary operational form is validation-calibrated recall with the realized test FAR, discussed below. The test ROC TPR is a retrospective curve diagnostic. At a 1\% FPR on the test ROC, the supervised detectors recover \ResLogRegTPRatOne{} to \ResHGBTPRatOne{} of attacker messages. The LSTM autoencoder recovers only \ResLSTMAETPRatOne{} despite an AUROC of \ResLSTMAEAUROC, because its errors concentrate among the highest-scoring benign records. Among unsupervised detectors, only the one-class SVM has useful low-FAR recall (\ResOneClassSVMTPRatOne). Figure~\ref{fig:curves} shows this contrast on a logarithmic false-positive axis for the first training seed. These test curves are retrospective diagnostics, the shaded bands mark the 1\% and 5\% FPR markers, and the legends give AUROC and AP as the mean $\pm$ standard deviation over training seeds. At an FPR of \ResCurveFPRPoint, the one-class SVM already reaches a true-positive rate of \ResCurveOCSVMTPR. By contrast, the LSTM autoencoder first reaches \ResCurveTPROnset{} at \ResCurveLSTMAEOnsetFPR\% FPR. The supervised curves lie close together, and their precision stays at or above \ResCurveSupMinPrecision{} up to a recall of \ResCurveRecallPoint. Budgets overshoot. When thresholds are fixed on validation non-malicious records, the realized test FAR exceeds the 1\% and 5\% budgets for most models (right half of Table~\ref{tab:operating}). The Tabular Transformer calibrated to a 1\% budget, for example, alerts on \ResTTCalFAROne\% of benign test records while recovering \ResTTCalRecallOne{} of attacker messages. Budgets set on validation data therefore do not transfer exactly to the test period, and we claim no operational 1\% false-alarm rate. With validation calibration to a 1\% budget, the supervised detectors reach recall of \ResSupCalRecallMin{} to \ResSupCalRecallMax{} at realized test FARs of \ResSupCalFARMin\% to \ResSupCalFARMax\%. The composite-cluster intervals confirm the overshoot for sender resampling: for the Tabular Transformer the 95\% interval of the test FAR at the 1\% budget is \ResTabTransformerCalFAROneCI\%, and for random forest it is \ResRandomForestCalFAROneCI\%.
@@ -217,20 +219,20 @@ Table~\ref{tab:seedboot} repeats the comparison for every training seed. For eac
 \centering
 \caption{Per-seed sensitivity of the composite sender-cluster bootstrap; TT is the Tabular Transformer.}
 \label{tab:seedboot}
-{\scriptsize\setlength{\tabcolsep}{3.5pt}
-\begin{adjustbox}{max width=\textwidth}
+{\tabstyle
+
 \input{../results/results_seed_bootstrap.tex}
-\end{adjustbox}}
+}
 \end{table}
 
 \begin{table}[H]
 \centering
 \caption{Composite sender-cluster bootstrap 95\% intervals and paired differences $\Delta$ (Tabular Transformer minus model), first training seed.}
 \label{tab:bootstrap}
-{\footnotesize
-\begin{adjustbox}{max width=\textwidth}
+{\tabstyle
+
 \input{../results/results_bootstrap.tex}
-\end{adjustbox}}
+}
 \end{table}
 
 \begin{figure}[tp]
@@ -251,7 +253,7 @@ In Figure~\ref{fig:context}a, blue cells mark AUROC above chance and orange cell
 \centering
 \caption{Generalization contexts for four representative detectors (mean $\pm$ standard deviation over \ResSeeds{} training seeds).}
 \label{tab:generalization}
-{\scriptsize\begin{adjustbox}{max width=\textwidth}\input{../results/results_generalization.tex}\end{adjustbox}}
+{\tabstyle\input{../results/results_generalization.tex}}
 \end{table}
 
 The sender-disjoint holdout has \ResSenderTrainSenders, \ResSenderValidationSenders, and \ResSenderTestSenders{} senders in its partitions and \ResSenderOverlap{} composite overlap between training and test. Supervised AUROC remains high (Tabular Transformer \ResSenderTabTransformerAUROC, histogram gradient boosting \ResSenderHGBAUROC). The chronological holdout splits each archive into \ResChronoTrainRecords, \ResChronoValidationRecords, and \ResChronoTestRecords{} records with no shared timestamp. Because \ResChronoTrainTestSenderOverlap{} bare senders appear in both its training and test partitions, it tests later time while retaining sender overlap and is not a sender-independent evaluation. Supervised AUROC again remains high (gradient boosting \ResChronoHGBAUROC, Tabular Transformer \ResChronoTabTransformerAUROC, logistic regression \ResChronoLogRegAUROC), and among detectors without labels the one-class SVM keeps the lowest FAR (\ResChronoOneClassSVMFAR\%). Official-split scores are not sender-independent by construction. Overall, \ResSeenMessages{} official test messages (\ResSeenAttackers{} attacker-labeled, from \ResSeenSenders{} senders) come from senders seen in training, and \ResUnseenMessages{} (\ResUnseenAttackers{} attacker-labeled, from \ResUnseenSenders{} senders) do not (Table~\ref{tab:senderoverlap}). Ranking barely depends on this familiarity. Supervised AUROC on seen minus unseen senders lies between \ResSeenUnseenSupGapMin{} and \ResSeenUnseenSupGapMax, and the Tabular Transformer reaches \ResSeenTabTransformerAUROC{} on seen and \ResUnseenTabTransformerAUROC{} on unseen senders. False-alarm rates differ more. At its pooled threshold, logistic regression alerts on \ResSeenLogRegFAR\% of seen-sender and \ResUnseenLogRegFAR\% of unseen-sender non-malicious messages. On the sender-disjoint holdout, every supervised detector again exceeds every unsupervised detector (Table~\ref{tab:senderoverlap}). Within this scenario, therefore, neither unseen senders nor later time is the main failure mode; transfer between attack archives is.
@@ -296,17 +298,17 @@ Table~\ref{tab:heldout} applies the highway 2 models unchanged to the \ResHeldou
 \centering
 \caption{Held-out scenario \texttt{\ResHeldoutScenario}: highway 2 models applied unchanged to its official test split (mean $\pm$ standard deviation over \ResSeeds{} seeds).}
 \label{tab:heldout}
-{\scriptsize\begin{adjustbox}{max width=\textwidth}\input{../results/results_heldout.tex}\end{adjustbox}}
+{\tabstyle\input{../results/results_heldout.tex}}
 \end{table}
 
 \subsection{Fifteen-Attack Generalization}\label{sec:multi}
-Table~\ref{tab:multiattack} gives the AUROC on each held-out attack when the detectors fit on the remaining attacks. Each detector fits on the other attacks' official train and validation splits (source sender half) and is scored on the held-out attack's official test split (target sender half), and the values are means over 3 training seeds. Att. is the number of attacker-labeled test messages, and IF, OCSVM, LR, RF, HGB, MLP, and TT abbreviate isolation forest, one-class SVM, logistic regression, random forest, gradient boosting, MLP, and Tabular Transformer. Pooling many attack types lets the tree ensembles transfer to a large subset of unseen attacks but not to all of them. Random forest reaches a median AUROC of \MAMedianRF{} across the \MANAttacks{} held-out attacks and exceeds 0.9 on \MAGeNinetyRF{} of them. Gradient boosting reaches a median of \MAMedianHGB{} and exceeds 0.9 on \MAGeNinetyHGB{}. The MLP and the Tabular Transformer are weaker, with medians of \MAMedianMLP{} and \MAMedianTT{} and a value above 0.9 on \MAGeNinetyMLP{} and \MAGeNinetyTT{} attacks, respectively. Logistic regression, isolation forest, and the one-class SVM stay close to chance, with medians of \MAMedianLR{}, \MAMedianIF{}, and \MAMedianOCSVM{}. The better of the two tree ensembles matches or exceeds the Transformer on \MATreeGeTT{} of the \MANAttacks{} attacks, so the ordering of the main benchmark is a tendency here and not a rule.
+Table~\ref{tab:multiattack} shows the AUROC on each held-out attack when the detectors fit on the remaining attacks. Pooling many attack types lets the tree ensembles transfer to a large subset of unseen attacks but not to all of them. Each detector fits on the other attacks' official train and validation splits (source sender half). It is scored on the held-out attack's official test split (target sender half). Values are means over 3 training seeds. Att. is the number of attacker-labeled test messages, and IF, OCSVM, LR, RF, HGB, MLP, and TT abbreviate isolation forest, one-class SVM, logistic regression, random forest, gradient boosting, MLP, and Tabular Transformer. Random forest reaches a median AUROC of \MAMedianRF{} across the \MANAttacks{} held-out attacks and exceeds 0.9 on \MAGeNinetyRF{} of them. Gradient boosting reaches a median of \MAMedianHGB{} and exceeds 0.9 on \MAGeNinetyHGB{}. The MLP and the Tabular Transformer are weaker, with medians of \MAMedianMLP{} and \MAMedianTT{} and a value above 0.9 on \MAGeNinetyMLP{} and \MAGeNinetyTT{} attacks, respectively. Logistic regression, isolation forest, and the one-class SVM stay close to chance, with medians of \MAMedianLR{}, \MAMedianIF{}, and \MAMedianOCSVM{}. The better of the two tree ensembles matches or exceeds the Transformer on \MATreeGeTT{} of the \MANAttacks{} attacks, so the ordering of the main benchmark is a tendency here and not a rule.
 
 \begin{table}[H]
 \centering
 \caption{Leave-one-attack-out AUROC for \MANAttacks{} attacks (3-seed mean); bold is best, italics below 0.5.}
 \label{tab:multiattack}
-{\scriptsize\begin{adjustbox}{max width=\textwidth}\input{../results/results_multiattack.tex}\end{adjustbox}}
+{\tabstyle\input{../results/results_multiattack.tex}}
 \end{table}
 
 Failures cluster by attack and not by detector. Even when the best supervised detector is chosen for each attack on the test data, which is an optimistic upper bound, \MABestSupLtSeventy{} attacks stay below 0.7 and \MABestSupLtHalf{} stay below 0.5. The four attacks below 0.7 are constant position offset, position mirroring, reversed heading, and time delay. Grouped by the official category, the mean AUROC of the best labeled detector is \MACatSpd{} for speed attacks, \MACatMulti{} for multi-parameter attacks, \MACatAcc{} for acceleration attacks, and \MACatPos{} for position attacks. The heading and timing categories each hold one attack, so their values of \MACatHead{} and \MACatTime{} describe single attacks. Position is the mixed category, because the random offset is nearly separable while the constant offset and the mirroring are not.
@@ -318,9 +320,9 @@ Failures cluster by attack and not by detector. Even when the best supervised de
 \label{fig:multi}
 \end{figure}
 
-Figure~\ref{fig:multi}a shows that single-attack training transfers rarely. It gives the AUROC in hundredths when training on the attack in the row and testing on the attack in the column, and its diagonal is the same attack on the other sender half. Figure~\ref{fig:multi}b gives the leave-one-attack-out AUROC for four detectors as a mean over 3 seeds, with the dashed line marking chance. The random forest has a median diagonal AUROC of \MAMatDiagRF{}, and its median off-diagonal value is \MAMatOffRF{}. Only \MAMatOffGeNinetyRF\% of the cross-attack pairs reach 0.9, and \MAMatOffLtHalfRF\% fall below 0.5. The corresponding shares below 0.5 are \MAMatOffLtHalfHGB\% for gradient boosting and \MAMatOffLtHalfLR\% for logistic regression. Rank inversion is therefore common across attack pairs and is not specific to replay and denial of service. The pairs that do transfer are mostly speed falsifications: the zero-speed report and the sudden constant speed attack predict each other, as do the constant and random speed offsets.
+Figure~\ref{fig:multi}a shows that single-attack training transfers rarely. It gives the AUROC in hundredths when training on the attack in the row and testing on the attack in the column. Its diagonal is the same attack on the other sender half. Figure~\ref{fig:multi}b gives the leave-one-attack-out AUROC for four detectors as a mean over 3 seeds, with the dashed line marking chance. The random forest has a median diagonal AUROC of \MAMatDiagRF{}, and its median off-diagonal value is \MAMatOffRF{}. Only \MAMatOffGeNinetyRF\% of the cross-attack pairs reach 0.9, and \MAMatOffLtHalfRF\% fall below 0.5. The corresponding shares below 0.5 are \MAMatOffLtHalfHGB\% for gradient boosting and \MAMatOffLtHalfLR\% for logistic regression. Rank inversion is therefore common across attack pairs and is not specific to replay and denial of service. The pairs that do transfer are mostly speed falsifications: the zero-speed report and the sudden constant speed attack predict each other, as do the constant and random speed offsets.
 
-A look at the diagonal also separates two causes of failure. For \MAMatDiagLtSeventyRF{} attacks, the constant position offset, the position mirroring, the reversed heading, and the time delay, even the random forest that trains on the attack itself stays below 0.7. None of the detectors we tried can see these attacks, so the failure does not come from the choice of training data. The two strongest single features for each attack appear in Table~\ref{tab:signatures}, and the best one separates these four with an AUROC of only 0.54 to 0.59. Table~\ref{tab:coordcontrol} gives the within-attack AUROC after the random forest and gradient boosting also see absolute position and heading. That change does not recover the constant position offset or the time delay, and it lowers the mirroring score. Only the reversed heading improves, to 0.64 for the random forest and 0.73 for gradient boosting. Translation invariance is therefore not the main cause. Labelled messages of these four attacks are nearly indistinguishable from benign ones on the 15 extracted features, and the released files do not show whether the injected change is too small or the label marks messages the attack leaves untouched.
+A look at the diagonal also separates two causes of failure. For \MAMatDiagLtSeventyRF{} attacks, the constant position offset, the position mirroring, the reversed heading, and the time delay, even the random forest that trains on the attack itself stays below 0.7. None of the detectors we tried can see these attacks, so the failure does not come from the choice of training data. The two strongest single features for each attack appear in Table~\ref{tab:signatures}, and the best one separates these four with an AUROC of only 0.54 to 0.59. Table~\ref{tab:coordcontrol} gives the within-attack AUROC after the random forest and gradient boosting also see absolute position and heading. That change does not recover the constant position offset or the time delay, and it lowers the mirroring score. Only the reversed heading improves, to 0.64 for the random forest and 0.73 for gradient boosting. Translation invariance is therefore not the main cause. Labelled messages of these four attacks are nearly indistinguishable from benign ones on the 15 extracted features. The released files do not show whether the injected change is too small or the label marks messages the attack leaves untouched.
 
 A second run swaps the two sender halves, so the senders that supplied training data now supply the test data. Per-attack leave-one-out AUROCs of the random forest, gradient boosting, and Transformer correlate with the original assignment at 0.94, 0.97, and 0.94. Medians move from 0.899 to 0.852 for the random forest, from 0.857 to 0.900 for gradient boosting, and from 0.704 to 0.777 for the Transformer. Which attacks transfer therefore does not depend on which senders were held out, although the ordering of the two tree models changes. For the random forest, no single attack differs by more than 0.16.
 
@@ -345,14 +347,14 @@ Table~\ref{tab:ablation} lists the feature and temporal ablations on the officia
 \ResCleanCheckoutSentence
 
 \section{Discussion}
-Four findings qualify the high official-split scores. First, model choice matters less than supervision. With labels, random forest and gradient boosting exceed the Tabular Transformer for every training seed. The Transformer's margins over logistic regression and the MLP depend on the seed, so its added complexity is not supported by this evidence. Second, transfer between attacks depends on the attack. In the two-attack test the supervised detectors collapse, with AUROC values below 0.5 that coincide with archive-specific attacker signatures whose kinematic directions partly reverse. Label artifacts, a shift in normal traffic, and senders or messages shared by the archives do not explain it. The fifteen-attack extension shows that this is not a single failure. Trained on the other attacks, the tree ensembles recover many unseen attacks, above all speed and several multi-parameter attacks, whereas constant position offset, position mirroring, reversed heading, and time delay stay near chance even for a detector trained on them. Because each archive represents one attack category, the results cannot separate attack semantics from archive-specific generation effects, and they establish no mechanism for other attack implementations. An operational detector would need label coverage of the expected attack catalog, features that can express the missing attack types, or unsupervised components with per-context thresholds. The detectors here should not be described as attack-general. Third, the generalization tests differ in what they hold out. The sender-disjoint holdout removes shared senders but pools time, the chronological holdout moves forward in time but keeps senders, and InTAS urban 2 changes the simulated area but not the simulation setup or the attacks. Ranking survives all three, yet transferred thresholds change the false-alarm rate, so thresholds need recalibration per scenario. Fourth, low-FAR behavior differs sharply from AUROC, and every threshold rule exceeds its validation-calibrated budget on test data. Any alerting use therefore needs operating points reported with realized FAR. The 1\% and 5\% test ROC markers are retrospective curve diagnostics; recall at validation-set thresholds and the test false-alarm rate are the operationally relevant quantities.
+Four findings qualify the high official-split scores. First, model choice matters less than supervision. With labels, random forest and gradient boosting exceed the Tabular Transformer for every training seed. The Transformer's margins over logistic regression and the MLP depend on the seed, so its added complexity is not supported by this evidence. Second, transfer between attacks depends on the attack. In the two-attack test the supervised detectors collapse, with AUROC values below 0.5 that coincide with archive-specific attacker signatures whose kinematic directions partly reverse. Label artifacts, a shift in normal traffic, and senders or messages shared by the archives do not explain it. The fifteen-attack extension shows that this is not a single failure. Trained on the other attacks, the tree ensembles recover many unseen attacks, above all speed and several multi-parameter attacks. Four attacks stay near chance even for a detector trained on them (Section~\ref{sec:multi}). Because each archive represents one attack category, the results cannot separate attack semantics from archive-specific generation effects, and they establish no mechanism for other attack implementations. An operational detector would need label coverage of the expected attack catalog, features that can express the missing attack types, or unsupervised components with per-context thresholds. The detectors here should not be described as attack-general. Third, the generalization tests differ in what they hold out. The sender-disjoint holdout removes shared senders but pools time. Next, the chronological holdout moves forward in time but keeps senders. InTAS urban 2 changes the simulated area but not the simulation setup or the attacks. Ranking survives all three, yet transferred thresholds change the false-alarm rate, so thresholds need recalibration per scenario. Fourth, low-FAR behavior differs sharply from AUROC, and every threshold rule exceeds its validation-calibrated budget on test data. Any alerting use therefore needs operating points reported with realized FAR. The 1\% and 5\% test ROC markers are retrospective curve diagnostics; recall at validation-set thresholds and the test false-alarm rate are the operationally relevant quantities.
 
-Several limitations are substantial, and the most important is that every result comes from simulated traces of one simulator. Two attack types make up the main benchmark, and the extension uses all \MANAttacks{} attack types of one highway scenario. Training uses that single scenario. The extension uses 3 training seeds, one sender-half assignment in the main run and a swapped assignment as a robustness check, and excludes \MADropped{} broadcasts whose receiver copies disagree on the attacker flag. Our held-out test adds one simulated urban scenario with the same attacks and simulator, and we did not evaluate the highway 7 and urban 7 scenarios of the same release. Attacker labels cannot be checked directly, because the official files carry no attacker field. Each archive holds one attack category, so LOAO confounds attack semantics with archive identity (Section~\ref{sec:why}). The sender-disjoint and chronological holdouts pool official splits, and because \ResChronoTrainTestSenderOverlap{} senders span the chronological training and test partitions, that holdout cannot separate later time from sender turnover. Bootstrap intervals are conditional on the acquired test senders and the training scenario, and the replicates are resamples, not independent experiments. The primary intervals condition on the first training seed. A per-seed repetition shows which paired verdicts depend on that choice, but \ResSeeds{} seeds cannot characterize the seed distribution in detail. Within each archive, \ResTrainTestOverlap{} senders appear in both the official training and test splits, so official-split scores cannot be called sender-independent. The seen and unseen comparison bounds this effect on ranking, and the sender-disjoint holdout removes the overlap but pools official time periods. Because the audit compares position and speed only, it cannot identify the attribute behind the labels of state-matching \texttt{dosAttack} records, and recall on them does not measure detection of falsified position or speed. The main autoencoder's checkpoint uses validation labels; its label-free control is reported alongside. Inference times (\texttt{inference\_ms\_per\_event}) cover in-memory scoring of pre-extracted tensors only and exclude ingestion, feature extraction, queueing, and end-to-end production latency. Attacker-emitter recall at $k=3$ is at most \ResMaxRecallThree\%, so the detectors are not emitter identifiers. The matched one-class control fits the one-class SVM on a sample of at most 10,000 records. XGBoost was not installed and not run, and the log Transformer and graph models are architecture-only. No field data, causal root-cause labels, work-zone exposure, synchronized controller logs, or end-to-end latency measurements were available, so none of those properties is claimed. Neither production deployment, real-world validation, nor causal RCA capability has been demonstrated.
+Several limitations are substantial, and the most important is that every result comes from simulated traces of one simulator. Two attack types make up the main benchmark, and the extension uses all \MANAttacks{} attack types of one highway scenario. Training uses that single scenario. The extension uses 3 training seeds, one sender-half assignment in the main run and a swapped assignment as a robustness check, and excludes \MADropped{} broadcasts whose receiver copies disagree on the attacker flag. Our held-out test adds one simulated urban scenario with the same attacks and simulator, and we did not evaluate the highway 7 and urban 7 scenarios of the same release. Attacker labels cannot be checked directly, because the official files carry no attacker field. Each archive holds one attack category, so LOAO confounds attack semantics with archive identity (Section~\ref{sec:why}). The sender-disjoint and chronological holdouts pool official splits, and because \ResChronoTrainTestSenderOverlap{} senders span the chronological training and test partitions, that holdout cannot separate later time from sender turnover. Bootstrap intervals are conditional on the acquired test senders and the training scenario, and the replicates are resamples, not independent experiments. The primary intervals condition on the first training seed. A per-seed repetition shows which paired verdicts depend on that choice, but \ResSeeds{} seeds cannot characterize the seed distribution in detail. Within each archive, \ResTrainTestOverlap{} senders appear in both the official training and test splits, so official-split scores cannot be called sender-independent. The seen and unseen comparison bounds this effect on ranking, and the sender-disjoint holdout removes the overlap but pools official time periods. Because the audit compares position and speed only, it cannot identify the attribute behind the labels of state-matching \texttt{dosAttack} records. Recall on them does not measure detection of falsified position or speed. The main autoencoder's checkpoint uses validation labels; its label-free control is reported alongside. Inference times (\texttt{inference\_ms\_per\_event}) cover in-memory scoring of pre-extracted tensors only and exclude ingestion, feature extraction, queueing, and end-to-end production latency. Attacker-emitter recall at $k=3$ is at most \ResMaxRecallThree\%, so the detectors are not emitter identifiers. The matched one-class control fits the one-class SVM on a sample of at most 10,000 records. XGBoost was not installed and not run, and the log Transformer and graph models are architecture-only. No field data, causal root-cause labels, work-zone exposure, synchronized controller logs, or end-to-end latency measurements were available, so none of those properties is claimed. Neither production deployment, real-world validation, nor causal RCA capability has been demonstrated.
 
 \section{Conclusions}
-On official VeReMi NextGen InTAS highway 2 splits, past-only (temporally causal) trajectory features support accurate simulated, attacker-labeled V2X attack detection when attack labels are available. Random forest and gradient boosting perform best and exceed the Tabular Transformer for every training seed. Composite sender-cluster evaluation, separate seed variance, and matched false-alarm operating points make these comparisons interpretable. The detectors keep their ranking in three separately reported evaluations. These cover unseen senders with time pooled, later time with senders retained, and InTAS urban 2, a different area of the same InTAS simulation setup with the same two attack categories. None of them is external validation on another simulator or on real connected-vehicle traffic. Detectors fail to transfer between the two attack archives, even after shared senders and duplicated messages are removed. Across all \MANAttacks{} published highway 2 attacks, transfer to a held-out attack succeeds for many speed and multi-parameter attacks and fails for constant position offset, position mirroring, reversed heading, and time delay. In the evaluated traces the two archives carry different and partly opposite feature signatures; because each archive represents one attack category, this observation does not separate attack semantics from archive-specific generation effects. Operationally, validation-calibrated thresholds overshoot their false-alarm budgets on test data, so validation-calibrated recall and realized test FAR, not the retrospective test ROC TPR, should guide any alerting use. Sender ranking by maximum score recovers few attacker-labeled senders. The paper is an evidence-bounded evaluation benchmark for simulated attacks from one simulator. It supports message-level detection only and demonstrates no production deployment, real-world validation, corridor-level AIOps, causal root-cause analysis, or work-zone false-alarm capability.
+On official VeReMi NextGen InTAS highway 2 splits, past-only (temporally causal) trajectory features support accurate simulated, attacker-labeled V2X attack detection when attack labels are available. The two tree ensembles lead the supervised detectors in every training seed. Composite sender-cluster evaluation, separate seed variance, and matched false-alarm operating points make these comparisons interpretable. The detectors keep their ranking in three separately reported evaluations. These cover unseen senders with time pooled, later time with senders retained, and InTAS urban 2, a different area of the same InTAS simulation setup with the same two attack categories. None of them is external validation on another simulator or on real connected-vehicle traffic. Detectors fail to transfer between the two attack archives, even after shared senders and duplicated messages are removed. Across all \MANAttacks{} published highway 2 attacks, transfer to a held-out attack succeeds for many speed and multi-parameter attacks and fails for constant position offset, position mirroring, reversed heading, and time delay. In the evaluated traces the two archives carry different and partly opposite feature signatures; because each archive represents one attack category, this observation does not separate attack semantics from archive-specific generation effects. Operationally, validation-calibrated thresholds overshoot their false-alarm budgets on test data, so validation-calibrated recall and realized test FAR, not the retrospective test ROC TPR, should guide any alerting use. Sender ranking by maximum score recovers few attacker-labeled senders. The paper is an evidence-bounded evaluation benchmark for simulated attacks from one simulator. It supports message-level detection only and demonstrates no production deployment, real-world validation, corridor-level AIOps, causal root-cause analysis, or work-zone false-alarm capability.
 
-Future work should close two limits. It should rerun the pipeline on field BSM traces with independent attacker labels, because only such traces can show whether the false-alarm overshoot and the ranking results survive outside the simulator. Second, it should obtain attacker-side logs of the injected changes for the constant position offset, position mirroring, reversed heading, and time-delay attacks, because no feature set tested here, with or without absolute coordinates, separates them from benign messages.
+Future work should close two limits. It should rerun the pipeline on field BSM traces with independent attacker labels, because only such traces can show whether the false-alarm overshoot and the ranking results survive outside the simulator. Second, it should obtain attacker-side logs of the injected changes for the constant position offset, position mirroring, reversed heading, and time-delay attacks. No feature set tested here, with or without absolute coordinates, separates these attacks from benign messages, so only such logs can show why.
 
 \funding{This research received no external funding.}
 
@@ -370,45 +372,45 @@ Future work should close two limits. It should rerun the pipeline on field BSM t
 \section{Supplementary Details}\label{sec:appendix}
 This appendix collects the supporting tables for Sections~\ref{sec:official} to~\ref{sec:multi}: operating points and threshold rules (Tables~\ref{tab:operating} and~\ref{tab:thresholds}), seen and unseen senders with the sender-disjoint holdout (\ref{tab:senderoverlap}), feature directions and confusion counts (\ref{tab:features} and~\ref{tab:confusion}), the message-corroborated subgroups and the deduplicated LOAO (\ref{tab:subgroups} and~\ref{tab:dedup}), the ablations (\ref{tab:ablation}), the per-attack feature signatures (\ref{tab:signatures}), and the absolute-coordinate control (\ref{tab:coordcontrol}).
 
-\begin{table}[H]
+\begin{table}[tbp]
 \centering
 \caption{Matched false-alarm operating points (mean $\pm$ standard deviation over \ResSeeds{} training seeds).}
 \label{tab:operating}
-{\scriptsize\setlength{\tabcolsep}{3pt}
-\begin{adjustbox}{max width=\textwidth}
+{\tabstyle
+
 \input{../results/results_operating_points.tex}
-\end{adjustbox}}
+}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[tbp]
 \centering
 \caption{Threshold procedures on the official test split (means over \ResSeeds{} training seeds).}
 \label{tab:thresholds}
-{\scriptsize\begin{adjustbox}{max width=\textwidth}\input{../results/results_threshold_procedures.tex}\end{adjustbox}}
+{\tabstyle\input{../results/results_threshold_procedures.tex}}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[tbp]
 \centering
 \caption{Sender familiarity on the official test split and the sender-disjoint holdout (seed means).}
 \label{tab:senderoverlap}
-{\scriptsize\begin{adjustbox}{max width=\textwidth}\input{../results/results_sender_overlap.tex}\end{adjustbox}}
+{\tabstyle\input{../results/results_sender_overlap.tex}}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[tbp]
 \centering
 \caption{Feature signatures by attack category on the official training split; $^\dagger$ marks reversed direction.}
 \label{tab:features}
-{\footnotesize
-\begin{adjustbox}{max width=\textwidth}
+{\tabstyle
+
 \input{../results/results_feature_shift.tex}
-\end{adjustbox}}
+}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[tbp]
 \centering
 \caption{Within-attack AUROC with and without absolute coordinates, mean of 3 seeds.}
 \label{tab:coordcontrol}
-\begin{adjustbox}{max width=\textwidth}
+{\tabstyle
 \begin{tabular}{lrrrr}
 \toprule
  & \multicolumn{2}{c}{Random forest} & \multicolumn{2}{c}{Gradient boosting} \\
@@ -421,45 +423,45 @@ Attack & Invariant & + absolute & Invariant & + absolute \\
 \texttt{timeDelayAttack} & 0.50 & 0.51 & 0.49 & 0.50 \\
 \bottomrule
 \end{tabular}
-\end{adjustbox}
+}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[tbp]
 \centering
 \caption{Precision, recall, FAR, and confusion counts at validation-selected maximum-F1 thresholds (seed means).}
 \label{tab:confusion}
-{\scriptsize\begin{adjustbox}{max width=\textwidth}\input{../results/results_loao_confusion.tex}\end{adjustbox}}
+{\tabstyle\input{../results/results_loao_confusion.tex}}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[tbp]
 \centering
 \caption{Message-corroborated against state-matching attacker records for all detectors (seed means).}
 \label{tab:subgroups}
-{\scriptsize\begin{adjustbox}{max width=\textwidth}\input{../results/results_loao_subgroups.tex}\end{adjustbox}}
+{\tabstyle\input{../results/results_loao_subgroups.tex}}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[tbp]
 \centering
 \caption{Standard against sender-disjoint deduplicated LOAO (mean over \ResSeeds{} training seeds).}
 \label{tab:dedup}
-{\scriptsize\setlength{\tabcolsep}{5pt}\begin{adjustbox}{max width=\textwidth}\input{../results/results_loao_dedup.tex}\end{adjustbox}}
+{\tabstyle\input{../results/results_loao_dedup.tex}}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[tbp]
 \centering
 \caption{Feature and temporal ablations on the official split (mean $\pm$ standard deviation over seeds).}
 \label{tab:ablation}
-{\footnotesize
-\begin{adjustbox}{max width=\textwidth}
+{\tabstyle
+
 \input{../results/results_ablation.tex}
-\end{adjustbox}}
+}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[tbp]
 \centering
 \caption{Best two single features per attack, as direction-free AUROC on the target sender half.}
 \label{tab:signatures}
-\begin{adjustbox}{max width=\textwidth}
+{\tabstyle
 \begin{tabular}{lllll}
 \toprule
 Attack & Best feature & AUROC & Second feature & AUROC \\
@@ -481,7 +483,7 @@ Attack & Best feature & AUROC & Second feature & AUROC \\
 \texttt{zeroSpeedReport} & \texttt{speed\_mps} & 0.97 & \texttt{speed\_change\_mps} & 0.95 \\
 \bottomrule
 \end{tabular}
-\end{adjustbox}
+}
 \end{table}
 
 \reftitle{References}
