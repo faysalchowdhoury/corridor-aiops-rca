@@ -881,7 +881,15 @@ def _localization_and_context(figure_dir: Path, summary: dict[str, Any]) -> None
             if name in models:
                 values[row, column], errors[row, column] = _stat(models[name], "auroc")
     norm = TwoSlopeNorm(vmin=0.0, vcenter=0.5, vmax=1.0)
-    image = heat.imshow(np.ma.masked_invalid(values), cmap=CHANCE_CMAP, norm=norm, aspect="auto")
+    image = heat.pcolormesh(
+        np.arange(values.shape[1] + 1) - 0.5,
+        np.arange(values.shape[0] + 1) - 0.5,
+        np.ma.masked_invalid(values),
+        cmap=CHANCE_CMAP,
+        norm=norm,
+    )
+    heat.set_xlim(-0.5, values.shape[1] - 0.5)
+    heat.set_ylim(values.shape[0] - 0.5, -0.5)
     heat.grid(False)
     for row in range(len(names)):
         for column, (_, models, _) in enumerate(contexts):

@@ -1,10 +1,10 @@
 # CorridorAIOps-RCA
 
-**Repository author:** Faysal A. Chowdhoury
+**Repository author:** S M Tanvir Faysal Alam Chowdhoury
 
 **Repository:** [faysalchowdhoury/corridor-aiops-rca](https://github.com/faysalchowdhoury/corridor-aiops-rca)
 
-**Manuscript:** *Attack-Specific Misbehavior Detection in Connected-Vehicle Networks: A Sender-Clustered Evaluation of Cross-Attack Generalization*, by Faysal A. Chowdhoury and Lu Sun ([paper/main.tex](paper/main.tex), Elsevier `elsarticle` format)
+**Manuscript:** *Attack-Specific Misbehavior Detection in Connected-Vehicle Networks: A Sender-Clustered Evaluation of Cross-Attack Generalization*, by S M Tanvir Faysal Alam Chowdhoury and Ali A. Alhawiti ([paper/main.tex](paper/main.tex), MDPI *Systems* LaTeX template)
 
 > **Scope.** This repository is an **evidence-bounded evaluation benchmark for simulated, attacker-labeled V2X attack detection**. It is **not** a validated corridor-level AIOps system and **not** a causal root-cause analysis (RCA) system. The held-out scenario `InTAS_urban_2` is a different area of the same InTAS simulation setup (Hermann et al., VNC 2026) with the same two attack categories, so it tests cross-area transfer; it is not validation on another simulator or on real-world connected-vehicle traffic.
 
@@ -19,6 +19,19 @@ Features are **past-only (temporally causal)**: each window uses only the curren
 **Timing.** `inference_ms_per_event` measures in-memory model scoring on pre-extracted feature tensors only. It excludes ingestion, feature extraction, queueing, and end-to-end production latency, and supports no production service-level claim.
 
 **Operating points.** The 1% and 5% test ROC markers are retrospective curve diagnostics. Validation-calibrated recall and the realized test false-alarm rate are the operationally relevant quantities.
+
+## Fifteen-attack extension
+
+The extension covers every published InTAS highway 2 attack archive (15 attacks). It adds a leave-one-attack-out test with sender-disjoint halves, a pairwise attack-to-attack transfer matrix, a swapped-halves robustness run, and per-attack feature signatures with an absolute-coordinate control.
+
+```bash
+python -m corridor_aiops.evaluation.multiattack --data-dir <dir with the 15 attack zips and ground-truth files> --results-dir results --out multi_attack.json
+python -m corridor_aiops.evaluation.multiattack --data-dir <same> --swap --out multi_attack_swapped.json
+python -m corridor_aiops.evaluation.feature_signatures --data-dir <same> --out results/feature_signatures.json
+python -m corridor_aiops.evaluation.multiattack_report --results-dir results --paper-dir paper
+```
+
+Broadcasts whose receiver copies disagree on the attacker flag are excluded in this extension (`conflicts="drop"` in `veremi_events`); the default parser behavior still raises on such conflicts. Results are in `results/multi_attack_*.json` and `results/feature_signatures*.json`.
 
 ## Evidence status
 

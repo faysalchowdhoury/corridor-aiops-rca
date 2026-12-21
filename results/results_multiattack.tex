@@ -1,0 +1,21 @@
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Held-out attack & Class & Att. & IF & OCSVM & LR & RF & HGB & MLP & TT \\
+\midrule
+ConstPos & Position & 1,809 & \textit{0.450} & \textbf{0.531} & \textit{0.478} & \textit{0.469} & \textit{0.463} & \textit{0.476} & \textit{0.482} \\
+RandPos & Position & 1,507 & 0.730 & 0.658 & \textbf{0.996} & 0.977 & 0.991 & 0.984 & 0.992 \\
+PosMirror & Position & 1,903 & \textit{0.483} & 0.502 & 0.543 & \textit{0.488} & 0.534 & \textit{0.497} & \textbf{0.563} \\
+ConstSpd & Speed & 2,042 & \textit{0.496} & 0.502 & \textit{0.495} & 0.722 & \textbf{0.813} & 0.559 & 0.555 \\
+RandSpd & Speed & 1,915 & 0.657 & 0.559 & \textit{0.437} & \textbf{0.975} & 0.936 & 0.630 & 0.639 \\
+ZeroSpd & Speed & 1,922 & 0.585 & \textit{0.488} & 0.943 & 0.963 & 0.962 & 0.987 & \textbf{0.988} \\
+SudConstSpd & Speed & 298 & 0.507 & \textit{0.450} & 0.772 & 0.969 & \textbf{0.983} & 0.938 & 0.969 \\
+RevHead & Heading & 1,363 & 0.553 & 0.507 & \textit{0.486} & \textbf{0.555} & 0.537 & 0.520 & 0.515 \\
+FeignBrake & Accel. & 834 & 0.645 & 0.516 & 0.623 & 0.849 & 0.819 & 0.881 & \textbf{0.886} \\
+AccelMult & Accel. & 957 & 0.674 & \textit{0.488} & 0.510 & \textbf{0.759} & 0.632 & 0.746 & 0.704 \\
+TimeDelay & Timing & 1,670 & \textbf{0.513} & \textit{0.494} & \textit{0.487} & \textit{0.496} & \textit{0.475} & \textit{0.457} & \textit{0.469} \\
+DoS & Multi & 6,173 & 0.883 & \textbf{0.992} & \textit{0.421} & 0.952 & 0.901 & 0.536 & 0.743 \\
+Sybil & Multi & 8,383 & \textbf{0.985} & \textit{0.489} & 0.863 & 0.974 & 0.956 & 0.906 & 0.912 \\
+SudStop & Multi & 560 & 0.566 & \textit{0.416} & \textit{0.485} & \textbf{0.975} & 0.945 & 0.713 & 0.635 \\
+Replay & Multi & 1,361 & 0.601 & 0.545 & 0.870 & \textbf{0.899} & 0.857 & 0.897 & 0.891 \\
+\bottomrule
+\end{tabular}

@@ -18,3 +18,5 @@ paper/main.synctex.gz
 *.egg-info/
 results_repro_check/
 results/scores/*.npz
+
+paper/Definitions/*-eps-converted-to.pdf

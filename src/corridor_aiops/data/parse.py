@@ -323,13 +323,26 @@ def verify_veremi_directory(directory: Path) -> list[dict[str, Any]]:
     return results
 
 
-def veremi_events(path: Path, splits: Iterable[str] | None = None) -> Iterator[CorridorEvent]:
+def veremi_events(
+    path: Path,
+    splits: Iterable[str] | None = None,
+    *,
+    conflicts: str = "raise",
+    conflict_log: dict[str, int] | None = None,
+) -> Iterator[CorridorEvent]:
     """Read one earliest receive observation for each published BSM broadcast.
 
     ``splits`` restricts parsing to the named official splits (default: all).
+    ``conflicts`` decides what happens when receiver copies of one broadcast carry
+    different attacker labels: ``"raise"`` (default, used by the audited two-attack
+    benchmark) stops, and ``"drop"`` excludes that broadcast without choosing a label and
+    counts it in ``conflict_log["dropped_broadcasts"]``.
     """
+    if conflicts not in {"raise", "drop"}:
+        raise ValueError("conflicts must be 'raise' or 'drop'")
     selected = frozenset(splits) if splits is not None else None
     events: dict[tuple[str, str, str], CorridorEvent] = {}
+    conflicted: set[tuple[str, str, str]] = set()
     for split, record_file_id, record_index, record in _iter_veremi_archive(
         path.read_bytes(), splits=selected
     ):
@@ -398,7 +411,9 @@ def veremi_events(path: Path, splits: Iterable[str] | None = None) -> Iterator[C
         key = (event.corridor_id, event.source_id, broadcast_id or event.event_id)
         previous = events.get(key)
         if previous is not None and previous.label != event.label:
-            raise ValueError(f"Conflicting labels for VeReMi broadcast {broadcast_id}")
+            if conflicts == "raise":
+                raise ValueError(f"Conflicting labels for VeReMi broadcast {broadcast_id}")
+            conflicted.add(key)
         if previous is None or (
             event.receive_time_ns is not None
             and previous.receive_time_ns is not None
@@ -406,6 +421,10 @@ def veremi_events(path: Path, splits: Iterable[str] | None = None) -> Iterator[C
         ):
             events[key] = event
 
+    if conflict_log is not None:
+        conflict_log["dropped_broadcasts"] = len(conflicted)
+    for key in conflicted:
+        events.pop(key, None)
     yield from sorted(
         events.values(),
         key=lambda event: (

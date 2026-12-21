@@ -4,7 +4,7 @@ title: "CorridorAIOps-RCA"
 abstract: "Attack-specific misbehavior detection in connected-vehicle networks: a sender-clustered evaluation of cross-attack generalization on official VeReMi NextGen splits, using past-only (temporally causal) trajectory features, composite sender-cluster bootstrap evaluation, and measured reproduction audits."
 authors:
   - family-names: Chowdhoury
-    given-names: "Faysal A."
+    given-names: "S M Tanvir Faysal Alam"
     affiliation: "Rochester Institute of Technology"
 version: 0.1.0
 date-released: 2026-11-26

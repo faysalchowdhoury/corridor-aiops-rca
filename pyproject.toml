@@ -9,7 +9,7 @@ description = "Attack-specific misbehavior detection in connected-vehicle networ
 readme = "README.md"
 requires-python = ">=3.10,<3.13"
 license = {text = "MIT"}
-authors = [{name = "Faysal A. Chowdhoury"}]
+authors = [{name = "S M Tanvir Faysal Alam Chowdhoury"}]
 dependencies = [
   "numpy>=1.26,<3",
   "pandas>=2.2,<3",
