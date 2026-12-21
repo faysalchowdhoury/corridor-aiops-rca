@@ -522,7 +522,7 @@ def _architecture(figure_dir: Path, summary: dict[str, Any]) -> None:
     ax.text(
         0.018 + 5 * cell_w,
         mid + 0.025 + 11 * cell_h + 0.012,
-        r"$X \in \mathbb{R}^{L \times F}$",
+        r"$X$: $L \times F$ values",
         ha="center",
         fontsize=6.6,
     )
@@ -530,7 +530,7 @@ def _architecture(figure_dir: Path, summary: dict[str, Any]) -> None:
     ax.text(
         0.018 + 5 * cell_w,
         mid - 0.025 - 11 * cell_h - 0.018,
-        r"$M \in \{0,1\}^{L \times F}$",
+        r"$M$: $L \times F$ validity mask",
         ha="center",
         fontsize=6.6,
     )
@@ -555,7 +555,7 @@ def _architecture(figure_dir: Path, summary: dict[str, Any]) -> None:
         0.082,
         0.15,
         "Masked\ninput",
-        r"$[X \odot M,\ M]$" + "\n" + r"$L \times 2F$",
+        r"$[X \times M,\ M]$" + "\n" + r"$L \times 2F$",
         face="#EEF5FB",
         edge=PALETTE[0],
     )
@@ -611,7 +611,7 @@ def _architecture(figure_dir: Path, summary: dict[str, Any]) -> None:
         size=6.0,
     )
     _arrow(ax, (enc_x + 0.188, lane), (enc_x + 0.2, lane))
-    ax.text(enc_x + 0.207, lane, r"$\oplus$", fontsize=10, ha="center", va="center")
+    ax.text(enc_x + 0.207, lane, "+", fontsize=8, ha="center", va="center", bbox={"boxstyle": "circle,pad=0.12", "fc": "white", "ec": INK, "lw": 0.6})
     _arrow(ax, (enc_x + 0.214, lane), (enc_x + 0.226, lane))
     _block(ax, enc_x + 0.226, lane - 0.04, 0.055, 0.08, "Layer\nNorm", size=5.8)
     _arrow(ax, (enc_x + 0.281, lane), (enc_x + 0.293, lane))
@@ -628,7 +628,7 @@ def _architecture(figure_dir: Path, summary: dict[str, Any]) -> None:
         size=6.0,
     )
     _arrow(ax, (enc_x + 0.355, lane), (enc_x + 0.366, lane))
-    ax.text(enc_x + 0.373, lane, r"$\oplus$", fontsize=10, ha="center", va="center")
+    ax.text(enc_x + 0.373, lane, "+", fontsize=8, ha="center", va="center", bbox={"boxstyle": "circle,pad=0.12", "fc": "white", "ec": INK, "lw": 0.6})
     # residual connections drawn above the lane
     for start, end in ((enc_x + 0.006, enc_x + 0.207), (enc_x + 0.214, enc_x + 0.373)):
         ax.plot(
@@ -694,7 +694,7 @@ def _architecture(figure_dir: Path, summary: dict[str, Any]) -> None:
         0.07,
         0.15,
         "Linear\nd to 1",
-        r"$s = \sigma(w^\top h_t)$",
+        r"$s = \sigma(w^{T} h_t)$",
         face="#EEF5FB",
         edge=PALETTE[0],
     )

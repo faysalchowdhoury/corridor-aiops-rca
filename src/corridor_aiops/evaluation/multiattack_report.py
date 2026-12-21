@@ -152,6 +152,7 @@ def write_report(results_dir: Path, paper_dir: Path, figures_dir: Path) -> dict:
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman"], "pdf.fonttype": 42})
 
     mm = matrix["pairwise_matrix"]["auroc"]["random_forest"]
     grid = np.full((len(attacks), len(attacks)), np.nan)
