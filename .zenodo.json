@@ -1,0 +1,28 @@
+{
+  "title": "CorridorAIOps-RCA: sender-clustered evaluation code for V2X misbehavior detection on VeReMi NextGen",
+  "upload_type": "software",
+  "description": "Code, results and audits for a sender-clustered evaluation of V2X misbehavior detectors on the official VeReMi NextGen InTAS highway 2 splits, including leave-one-attack-out and transfer tests over all 15 published highway 2 attacks.",
+  "creators": [
+    {
+      "name": "Chowdhoury, S M Tanvir Faysal Alam",
+      "affiliation": "Rochester Institute of Technology"
+    },
+    {
+      "name": "Alhawiti, Ali A.",
+      "affiliation": "University of Tabuk"
+    }
+  ],
+  "keywords": [
+    "V2X misbehavior detection",
+    "connected vehicles",
+    "intrusion detection",
+    "anomaly detection",
+    "VeReMi NextGen",
+    "cross-attack generalization",
+    "distribution shift",
+    "clustered bootstrap",
+    "benchmark",
+    "machine learning"
+  ],
+  "license": "MIT"
+}

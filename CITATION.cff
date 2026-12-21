@@ -1,12 +1,36 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
-title: "CorridorAIOps-RCA"
-abstract: "Attack-specific misbehavior detection in connected-vehicle networks: a sender-clustered evaluation of cross-attack generalization on official VeReMi NextGen splits, using past-only (temporally causal) trajectory features, composite sender-cluster bootstrap evaluation, and measured reproduction audits."
+message: "If you use this software or the benchmark protocol, please cite the article below."
+type: software
+title: "CorridorAIOps-RCA: sender-clustered evaluation code for V2X misbehavior detection on VeReMi NextGen"
+abstract: "Code, results and audits for a sender-clustered evaluation of V2X misbehavior detectors on the official VeReMi NextGen InTAS highway 2 splits. It covers nine detectors, past-only trajectory features, a sender-cluster bootstrap repeated per training seed, leave-one-attack-out and transfer tests over all 15 published highway 2 attacks, and measured reproduction audits."
 authors:
   - family-names: Chowdhoury
     given-names: "S M Tanvir Faysal Alam"
     affiliation: "Rochester Institute of Technology"
+  - family-names: Alhawiti
+    given-names: "Ali A."
+    affiliation: "University of Tabuk"
+keywords:
+  - V2X misbehavior detection
+  - connected vehicles
+  - intrusion detection
+  - anomaly detection
+  - VeReMi NextGen
+  - cross-attack generalization
+  - distribution shift
+  - clustered bootstrap
+  - benchmark
+  - machine learning
 version: 0.1.0
 date-released: 2026-11-26
 license: MIT
 repository-code: "https://github.com/faysalchowdhoury/corridor-aiops-rca"
+preferred-citation:
+  type: unpublished
+  title: "V2X Misbehavior Detectors Generalize Unevenly to Unseen Attacks: A Sender-Clustered Evaluation on VeReMi NextGen"
+  authors:
+    - family-names: Chowdhoury
+      given-names: "S M Tanvir Faysal Alam"
+    - family-names: Alhawiti
+      given-names: "Ali A."
+  year: 2026

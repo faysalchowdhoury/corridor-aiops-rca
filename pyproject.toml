@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "corridor-aiops-rca"
 version = "0.1.0"
-description = "Attack-specific misbehavior detection in connected-vehicle networks: a sender-clustered evaluation of cross-attack generalization"
+description = "V2X misbehavior detectors generalize unevenly to unseen attacks: a sender-clustered evaluation on VeReMi NextGen"
 readme = "README.md"
 requires-python = ">=3.10,<3.13"
 license = {text = "MIT"}

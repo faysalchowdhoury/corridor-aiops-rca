@@ -39,8 +39,8 @@
 \input{../results/text_macros.tex}
 \input{../results/multi_attack_macros.tex}
 
-\Title{Attack-Specific Misbehavior Detection in Connected-Vehicle Networks: A Sender-Clustered Evaluation of Cross-Attack Generalization}
-\TitleCitation{Attack-Specific Misbehavior Detection in Connected-Vehicle Networks: A Sender-Clustered Evaluation of Cross-Attack Generalization}
+\Title{V2X Misbehavior Detectors Generalize Unevenly to Unseen Attacks: A Sender-Clustered Evaluation on VeReMi NextGen}
+\TitleCitation{V2X Misbehavior Detectors Generalize Unevenly to Unseen Attacks: A Sender-Clustered Evaluation on VeReMi NextGen}
 
 \Author{S M Tanvir Faysal Alam Chowdhoury $^{1}$ and Ali A. Alhawiti $^{2,}$*}
 \AuthorNames{S M Tanvir Faysal Alam Chowdhoury and Ali A. Alhawiti}
@@ -52,7 +52,7 @@ $^{2}$ \quad Civil Engineering Department, Faculty of Engineering, University of
 
 \corres{Correspondence: a\_alhwiti@ut.edu.sa}
 
-\abstract{Misbehavior detectors for connected vehicles score above 0.98 AUROC on the attacks they were trained on, but it is unclear whether this holds for new attacks, new senders, or a fixed false-alarm budget. We evaluate nine detectors on the official VeReMi NextGen InTAS highway 2 splits with past-only windows, \ResSeeds{} training seeds, a sender-cluster bootstrap per seed, and a label audit. Supervised mean AUROC lies between \ResSupAUROCMin{} and \ResSupAUROCMax{}, and random forest and gradient boosting exceed the Tabular Transformer for every seed. Thresholds calibrated for a 1\% false-alarm budget overshoot it on test data, with realized rates of \ResSupCalFARMin\% to \ResSupCalFARMax\%. Ranking survives unseen senders and another area, but not new attack types. In leave-one-attack-out tests on all 15 published highway 2 attacks, random forest reaches a median AUROC of 0.899 and exceeds 0.9 on 7 attacks, while position-offset, mirroring, heading, and time-delay attacks stay near chance even when a detector trains on them. Scores on one attack therefore say little about unseen attacks, so alerting use needs realized false-alarm rates and sender-level uncertainty.}
+\abstract{V2X misbehavior detectors for connected vehicles score above 0.98 AUROC on the attacks they were trained on, but it is unclear whether this holds for new attacks, new senders, or a fixed false-alarm budget. We evaluate nine detectors on the official VeReMi NextGen InTAS highway 2 splits with past-only windows, \ResSeeds{} training seeds, a sender-cluster bootstrap per seed, and a label audit. Supervised mean AUROC lies between \ResSupAUROCMin{} and \ResSupAUROCMax{}, and random forest and gradient boosting exceed the Tabular Transformer for every seed. Thresholds calibrated for a 1\% false-alarm budget overshoot it on test data, with realized rates of \ResSupCalFARMin\% to \ResSupCalFARMax\%. Ranking survives unseen senders and another area, but not new attack types. In leave-one-attack-out tests on all 15 published highway 2 attacks, random forest reaches a median AUROC of 0.899 and exceeds 0.9 on 7 attacks, while position-offset, mirroring, heading, and time-delay attacks stay near chance even when a detector trains on them. Scores on one attack therefore say little about unseen attacks, so alerting use needs realized false-alarm rates and sender-level uncertainty.}
 
 \addhighlights{yes}
 \renewcommand{\addhighlights}{%
@@ -68,7 +68,7 @@ $^{2}$ \quad Civil Engineering Department, Faculty of Engineering, University of
 \end{itemize}
 }
 
-\keyword{connected vehicles; V2X misbehavior detection; VeReMi NextGen; cross-attack generalization; clustered bootstrap; reproducibility}
+\keyword{V2X misbehavior detection; connected vehicles; intrusion detection; anomaly detection; VeReMi NextGen; cross-attack generalization; distribution shift; clustered bootstrap; benchmark; machine learning}
 
 \begin{document}
 

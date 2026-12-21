@@ -4,7 +4,7 @@
 
 **Repository:** [faysalchowdhoury/corridor-aiops-rca](https://github.com/faysalchowdhoury/corridor-aiops-rca)
 
-**Manuscript:** *Attack-Specific Misbehavior Detection in Connected-Vehicle Networks: A Sender-Clustered Evaluation of Cross-Attack Generalization*, by S M Tanvir Faysal Alam Chowdhoury and Ali A. Alhawiti ([paper/main.tex](paper/main.tex), MDPI *Systems* LaTeX template)
+**Manuscript:** *V2X Misbehavior Detectors Generalize Unevenly to Unseen Attacks: A Sender-Clustered Evaluation on VeReMi NextGen*, by S M Tanvir Faysal Alam Chowdhoury and Ali A. Alhawiti ([paper/main.tex](paper/main.tex), MDPI *Systems* LaTeX template)
 
 > **Scope.** This repository is an **evidence-bounded evaluation benchmark for simulated, attacker-labeled V2X attack detection**. It is **not** a validated corridor-level AIOps system and **not** a causal root-cause analysis (RCA) system. The held-out scenario `InTAS_urban_2` is a different area of the same InTAS simulation setup (Hermann et al., VNC 2026) with the same two attack categories, so it tests cross-area transfer; it is not validation on another simulator or on real-world connected-vehicle traffic.
 
