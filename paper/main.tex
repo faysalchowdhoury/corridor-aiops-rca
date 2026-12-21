@@ -20,6 +20,10 @@
 \usepackage{placeins}
 \newlength{\relatedcolw}
 \setlength{\emergencystretch}{3em}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.7}
 
 \input{../results/results_macros.tex}
 \input{../results/reproduction_macros.tex}
@@ -136,7 +140,7 @@ Each archive-split pair defines a \texttt{corridor\_id}. Because both archives r
 
 Separately acquired Tampa CV Pilot BSM and SPaT samples \cite{tampabsm2019,tampaspat2019}, a PeMS-BAY detector file \cite{pemsbay2022}, Caltrans planned closures \cite{caltranslcs}, and CISA and MITRE threat-intelligence feeds \cite{cisakev,mitreics} are not time-aligned with VeReMi or with each other. They are excluded from fitting and scoring. Figure~\ref{fig:architecture}a summarizes this evidence boundary and the five pipeline stages, from audited acquisition through parsing, past-only representation, and the two detector regimes to evaluation; modules that are architecture-only are shown outside the evaluated path.
 
-\begin{figure}[H]
+\begin{figure}[tp]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/fig1_architecture.pdf}
 \caption{System and model architecture: (a) evidence-bounded pipeline from audited acquisition to evaluation; (b) past-only Tabular Transformer for one sender window.}
@@ -205,13 +209,9 @@ Matched false-alarm operating points (Table~\ref{tab:operating}) widen the gap b
 
 Threshold choice shifts operating points (Table~\ref{tab:thresholds}). Youden's $J$ raises the realized test FAR in every seed for \ResThrYoudenFARUpAllSeedsSup{} of the \ResThrSupCount{} supervised detectors, by \ResThrYoudenDeltaLogRegFAR{} percentage points for logistic regression and \ResThrYoudenDeltaRandomForestFAR{} for random forest, in exchange for recall gains of \ResThrYoudenDeltaLogRegRecall{} and \ResThrYoudenDeltaRandomForestRecall. The 1\% budget rule keeps the recall of the label-trained detectors close to the maximum-F1 rule (gradient boosting \ResThrBudgetOneHGBRecall{} at \ResThrBudgetOneHGBFAR\% FAR against \ResThrMaxFHGBRecall{} at \ResThrMaxFHGBFAR\%), whereas the LSTM autoencoder falls from \ResThrMaxFLSTMAERecall{} to \ResThrBudgetOneLSTMAERecall. Rule choice matters most for the unsupervised detectors. Because it only moves detectors along their ROC curves, the ranking metrics behind the model comparisons stay unchanged.
 
-
-
 Table~\ref{tab:bootstrap} gives composite sender-cluster bootstrap intervals and paired differences. All \ResBootValid{} of \ResBootRequested{} replicates over \ResBootClusters{} clusters contained both classes, so \ResBootSkipped{} were skipped. For this seed the Tabular Transformer is better than every unsupervised detector, logistic regression, and the MLP. Against random forest ($\Delta$F1 \ResRandomForestDeltaFOneCI, $\Delta$AUROC \ResRandomForestDeltaAUROCCI) and histogram gradient boosting ($\Delta$F1 \ResHGBDeltaFOneCI), its paired intervals lie entirely below zero. Figure~\ref{fig:ablation}c and~\ref{fig:ablation}d plot these paired intervals: every label-free detector lies well to the right of zero, and only random forest and gradient boosting lie to its left. The primary bootstrap conditions on the first training seed's scores: these intervals describe sender resampling for that seed only and are not combined with the seed variance in Table~\ref{tab:main}. A per-seed repetition below measures how much the verdicts depend on that choice.
 
 Table~\ref{tab:seedboot} repeats the comparison for every training seed. For each seed, \ResBootRequested{} paired resamples of the same \ResBootClusters{} test clusters are scored with that seed's models and thresholds. The seed means give the range of the mean paired difference across seeds, and the CI envelope spans the lowest lower and highest upper 95\% bound. A verdict counts the seeds whose interval lies above zero (TT better), below zero (TT worse), or across zero (n.s.), where TT is the Tabular Transformer. Its regenerated scores reproduce all \ResSensVerifyValues{} reported per-seed metric values (maximum absolute difference \ResSensVerifyMaxDelta) and \ResSensHashesMatched{} of \ResSensHashesCompared{} checkpoint hashes. The first-seed repetition reproduces Table~\ref{tab:bootstrap} (maximum interval difference \ResSeedBootFirstSeedDelta). In all, \ResSeedBootStable{} of \ResSeedBootComparisons{} paired comparisons keep the same verdict for every seed. For every seed, the Transformer is better than all four unsupervised detectors and worse than random forest and gradient boosting on both F1 and AUROC. Against random forest its per-seed $\Delta$F1 intervals span \ResSeedBootRandomForestFOneEnvelope{} and never reach zero. The three unstable verdicts are the closest comparisons: logistic regression on F1 (\ResSeedBootLogRegFOneVerdict) and the MLP on F1 (\ResSeedBootMLPFOneVerdict) and AUROC (\ResSeedBootMLPAUROCVerdict). Over these two baselines, the Transformer's advantage therefore depends on the training seed and is not established, whereas the ordering against tree ensembles and unsupervised detectors does not. Figure~\ref{fig:attack}b and~\ref{fig:attack}c show each seed's interval for the supervised comparisons: random forest and gradient boosting stay below zero for every seed, while logistic regression and the MLP straddle it for some seeds. Effect sizes match these verdicts. Averaged over seeds, Transformer minus random forest AUROC is \ResEffRandomForestAUROCDelta{} ($d_z$ \ResEffRandomForestAUROCDZ), and the fraction of bootstrap replicates favoring the Transformer is \ResEffRandomForestAUROCFrac. Against the MLP the difference is \ResEffMLPAUROCDelta{} ($d_z$ \ResEffMLPAUROCDZ, replicate fraction \ResEffMLPAUROCFrac), in line with its unstable verdict. For the LSTM autoencoder, $d_z$ reaches \ResEffLSTMAEAUROCDZ{} because seed variance is near zero. Such values mark consistency, not practical size, which the absolute difference (\ResEffLSTMAEAUROCDelta) conveys.
-
-
 
 \begin{table}[H]
 \centering
@@ -233,7 +233,7 @@ Table~\ref{tab:seedboot} repeats the comparison for every training seed. For eac
 \end{adjustbox}}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[tp]
 \centering
 \includegraphics[width=0.92\textwidth]{figures/fig2_detection_roc_pr.pdf}
 \caption{ROC and precision-recall curves on the official test split by supervision regime; shaded bands mark the 1\% and 5\% FPR.}
@@ -256,7 +256,7 @@ In Figure~\ref{fig:context}a, blue cells mark AUROC above chance and orange cell
 
 The sender-disjoint holdout has \ResSenderTrainSenders, \ResSenderValidationSenders, and \ResSenderTestSenders{} senders in its partitions and \ResSenderOverlap{} composite overlap between training and test. Supervised AUROC remains high (Tabular Transformer \ResSenderTabTransformerAUROC, histogram gradient boosting \ResSenderHGBAUROC). The chronological holdout splits each archive into \ResChronoTrainRecords, \ResChronoValidationRecords, and \ResChronoTestRecords{} records with no shared timestamp. Because \ResChronoTrainTestSenderOverlap{} bare senders appear in both its training and test partitions, it tests later time while retaining sender overlap and is not a sender-independent evaluation. Supervised AUROC again remains high (gradient boosting \ResChronoHGBAUROC, Tabular Transformer \ResChronoTabTransformerAUROC, logistic regression \ResChronoLogRegAUROC), and among detectors without labels the one-class SVM keeps the lowest FAR (\ResChronoOneClassSVMFAR\%). Official-split scores are not sender-independent by construction. Overall, \ResSeenMessages{} official test messages (\ResSeenAttackers{} attacker-labeled, from \ResSeenSenders{} senders) come from senders seen in training, and \ResUnseenMessages{} (\ResUnseenAttackers{} attacker-labeled, from \ResUnseenSenders{} senders) do not (Table~\ref{tab:senderoverlap}). Ranking barely depends on this familiarity. Supervised AUROC on seen minus unseen senders lies between \ResSeenUnseenSupGapMin{} and \ResSeenUnseenSupGapMax, and the Tabular Transformer reaches \ResSeenTabTransformerAUROC{} on seen and \ResUnseenTabTransformerAUROC{} on unseen senders. False-alarm rates differ more. At its pooled threshold, logistic regression alerts on \ResSeenLogRegFAR\% of seen-sender and \ResUnseenLogRegFAR\% of unseen-sender non-malicious messages. On the sender-disjoint holdout, every supervised detector again exceeds every unsupervised detector (Table~\ref{tab:senderoverlap}). Within this scenario, therefore, neither unseen senders nor later time is the main failure mode; transfer between attack archives is.
 
-\begin{figure}[H]
+\begin{figure}[tp]
 \centering
 \includegraphics[width=0.93\textwidth]{figures/fig3_localization_and_context.pdf}
 \caption{(a) Test AUROC across evaluation contexts on a scale centered at chance; values below 0.5 indicate inverted ranking. (b) Retrospective attacker-emitter recall at $k=1$ and $k=3$ (mean $\pm$ standard deviation over seeds).}
@@ -280,15 +280,7 @@ The LOAO reversal is a central finding, so we test four candidate explanations (
 
 \emph{Interpretation.} Each evaluated archive represents one attack category, so LOAO varies attack semantics and archive-specific simulation-generation effects together. A supervised detector trained on one release subset learns its attacker signature, and the two signatures rely on different features with partly opposite directions. This reversed kinematic signature is an empirical observation in the InTAS highway 2 traces examined here. It helps explain the observed archive-to-archive transfer failure, and the controls above show that label granularity, benign shift, and shared senders or messages do not account for it. The experiment cannot, however, isolate attack semantics from archive identity, and it does not establish a mechanism that holds across arbitrary V2X attack implementations. Hence the detectors evaluated here are attack-specific within this release, and their scores carry no evidence about attack types or archives absent from training.
 
-
-
-
-
-
-
-
-
-\begin{figure}[H]
+\begin{figure}[tp]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/fig5_attack_specificity.pdf}
 \caption{Attack specificity and seed sensitivity. (a) Single-feature attacker AUROC per attack category; (b, c) per-seed paired bootstrap intervals for F1 and AUROC.}
@@ -319,7 +311,7 @@ Table~\ref{tab:multiattack} gives the AUROC on each held-out attack when the det
 
 Failures cluster by attack and not by detector. Even when the best supervised detector is chosen for each attack on the test data, which is an optimistic upper bound, \MABestSupLtSeventy{} attacks stay below 0.7 and \MABestSupLtHalf{} stay below 0.5. The four attacks below 0.7 are constant position offset, position mirroring, reversed heading, and time delay. Grouped by the official category, the mean AUROC of the best labeled detector is \MACatSpd{} for speed attacks, \MACatMulti{} for multi-parameter attacks, \MACatAcc{} for acceleration attacks, and \MACatPos{} for position attacks. The heading and timing categories each hold one attack, so their values of \MACatHead{} and \MACatTime{} describe single attacks. Position is the mixed category, because the random offset is nearly separable while the constant offset and the mirroring are not.
 
-\begin{figure}[H]
+\begin{figure}[tp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/fig6_multi_attack.pdf}
 \caption{(a) Random-forest AUROC when training on the row attack and testing on the column attack. (b) Leave-one-attack-out AUROC for four detectors.}
@@ -338,9 +330,7 @@ Ranking test senders by their maximum message score recovers few attacker-labele
 \subsection{Feature and Temporal Ablations}
 Histogram gradient boosting had the highest mean validation AUROC among the supervised baselines and is ablated alongside the Tabular Transformer (Table~\ref{tab:ablation}, Figure~\ref{fig:ablation}). Mean AUROC changes are reported as variant minus full configuration. Figure~\ref{fig:ablation}a and~\ref{fig:ablation}b give the effects on AUROC and on retrospective test ROC TPR at 1\% FPR as the mean $\pm$ standard deviation of per-seed paired differences. Reducing the window to the current message changes AUROC by \ResAblWindowTTDelta{} for the Transformer and \ResAblWindowTopDelta{} for gradient boosting. Replacing translation-invariant kinematics with absolute coordinates changes it by \ResAblCoordsTTDelta{} and \ResAblCoordsTopDelta. Both variants also lose at least \ResAblMinTPRLoss{} of retrospective test ROC TPR at 1\% FPR. Removing timing and jitter features affects the Transformer (\ResAblTimingTTDelta) but not gradient boosting (\ResAblTimingTopDelta). Dropping local density (\ResAblDensityTTDelta, \ResAblDensityTopDelta) or validity masks (\ResAblMasksTTDelta, \ResAblMasksTopDelta) has small effects. The past-only trajectory window and relative kinematics carry most of the signal in this scenario. Input length does not close the gap. The matched-representation control gives the one-class detectors the supervised input. On the flattened $L=10$ window, the one-class SVM reaches AUROC \ResAblOneClassWindowOneClassSVMTenAUROC{} (\ResAblOneClassWindowOneClassSVMTenDelta{} relative to its current-step version) and isolation forest \ResAblOneClassWindowIsolationForestTenAUROC{} (\ResAblOneClassWindowIsolationForestTenDelta). Both remain below every detector trained on labels (AUROC at least \ResSupAUROCMin). Validation labels in the autoencoder's checkpoint choice do not drive its result either. With label-free checkpoint selection its AUROC changes by \ResAblAECheckpointLSTMAELabelFreeDelta{} to \ResAblAECheckpointLSTMAELabelFreeAUROC.
 
-
-
-\begin{figure}[H]
+\begin{figure}[tp]
 \centering
 \includegraphics[width=0.95\textwidth]{figures/fig4_ablation_and_robustness.pdf}
 \caption{(a, b) Ablation effects on AUROC and test ROC TPR at 1\% FPR. (c, d) Bootstrap intervals for paired AUROC and F1 differences.}
@@ -363,8 +353,6 @@ Several limitations are substantial, and the most important is that every result
 On official VeReMi NextGen InTAS highway 2 splits, past-only (temporally causal) trajectory features support accurate simulated, attacker-labeled V2X attack detection when attack labels are available. Random forest and gradient boosting perform best and exceed the Tabular Transformer for every training seed. Composite sender-cluster evaluation, separate seed variance, and matched false-alarm operating points make these comparisons interpretable. The detectors keep their ranking in three separately reported evaluations. These cover unseen senders with time pooled, later time with senders retained, and InTAS urban 2, a different area of the same InTAS simulation setup with the same two attack categories. None of them is external validation on another simulator or on real connected-vehicle traffic. Detectors fail to transfer between the two attack archives, even after shared senders and duplicated messages are removed. Across all \MANAttacks{} published highway 2 attacks, transfer to a held-out attack succeeds for many speed and multi-parameter attacks and fails for constant position offset, position mirroring, reversed heading, and time delay. In the evaluated traces the two archives carry different and partly opposite feature signatures; because each archive represents one attack category, this observation does not separate attack semantics from archive-specific generation effects. Operationally, validation-calibrated thresholds overshoot their false-alarm budgets on test data, so validation-calibrated recall and realized test FAR, not the retrospective test ROC TPR, should guide any alerting use. Sender ranking by maximum score recovers few attacker-labeled senders. The paper is an evidence-bounded evaluation benchmark for simulated attacks from one simulator. It supports message-level detection only and demonstrates no production deployment, real-world validation, corridor-level AIOps, causal root-cause analysis, or work-zone false-alarm capability.
 
 Future work should close two limits. It should rerun the pipeline on field BSM traces with independent attacker labels, because only such traces can show whether the false-alarm overshoot and the ranking results survive outside the simulator. Second, it should obtain attacker-side logs of the injected changes for the constant position offset, position mirroring, reversed heading, and time-delay attacks, because no feature set tested here, with or without absolute coordinates, separates them from benign messages.
-
-\authorcontributions{Conceptualization, S.M.T.F.A.C.; methodology, S.M.T.F.A.C.; software, S.M.T.F.A.C.; validation, S.M.T.F.A.C.; formal analysis, S.M.T.F.A.C.; data curation, S.M.T.F.A.C.; writing (original draft preparation), S.M.T.F.A.C.; writing (review and editing), S.M.T.F.A.C.; visualization, S.M.T.F.A.C.. All authors have read and agreed to the published version of the manuscript.}
 
 \funding{This research received no external funding.}
 
@@ -414,6 +402,26 @@ This appendix collects the supporting tables for Sections~\ref{sec:official} to~
 \begin{adjustbox}{max width=\textwidth}
 \input{../results/results_feature_shift.tex}
 \end{adjustbox}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Within-attack AUROC with and without absolute coordinates, mean of 3 seeds.}
+\label{tab:coordcontrol}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Random forest} & \multicolumn{2}{c}{Gradient boosting} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Attack & Invariant & + absolute & Invariant & + absolute \\
+\midrule
+\texttt{constantPositionOffset} & 0.48 & 0.53 & 0.52 & 0.51 \\
+\texttt{positionMirroring} & 0.57 & 0.48 & 0.63 & 0.52 \\
+\texttt{reversedHeading} & 0.57 & 0.64 & 0.57 & 0.73 \\
+\texttt{timeDelayAttack} & 0.50 & 0.51 & 0.49 & 0.50 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
 \end{table}
 
 \begin{table}[H]
@@ -471,26 +479,6 @@ Attack & Best feature & AUROC & Second feature & AUROC \\
 \texttt{timeDelayAttack} & \texttt{heading\_deg} & 0.54 & \texttt{heading\_change\_rad} & 0.52 \\
 \texttt{trafficCongestionSybil} & \texttt{delta\_t\_s} & 0.98 & \texttt{displacement\_xy\_m} & 0.98 \\
 \texttt{zeroSpeedReport} & \texttt{speed\_mps} & 0.97 & \texttt{speed\_change\_mps} & 0.95 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-\begin{table}[H]
-\centering
-\caption{Within-attack AUROC with and without absolute coordinates, mean of 3 seeds.}
-\label{tab:coordcontrol}
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{lrrrr}
-\toprule
- & \multicolumn{2}{c}{Random forest} & \multicolumn{2}{c}{Gradient boosting} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Attack & Invariant & + absolute & Invariant & + absolute \\
-\midrule
-\texttt{constantPositionOffset} & 0.48 & 0.53 & 0.52 & 0.51 \\
-\texttt{positionMirroring} & 0.57 & 0.48 & 0.63 & 0.52 \\
-\texttt{reversedHeading} & 0.57 & 0.64 & 0.57 & 0.73 \\
-\texttt{timeDelayAttack} & 0.50 & 0.51 & 0.49 & 0.50 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
