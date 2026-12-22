@@ -169,8 +169,8 @@ def write_report(results_dir: Path, paper_dir: Path, figures_dir: Path) -> dict:
     ax[0].set_aspect("equal")
     ax[0].set_xticks(range(len(attacks)), [SHORT[a] for a in attacks], rotation=60, ha="right", fontsize=9)
     ax[0].set_yticks(range(len(attacks)), [SHORT[a] for a in attacks], fontsize=9)
-    ax[0].set_xlabel("Test attack")
-    ax[0].set_ylabel("Training attack (single)")
+    ax[0].set_xlabel("Test attack (category)")
+    ax[0].set_ylabel("Training attack (single category)")
     ax[0].set_title("(a) Random forest AUROC, train on one attack", fontsize=11)
     for i in range(len(attacks)):
         for j in range(len(attacks)):
@@ -182,7 +182,7 @@ def write_report(results_dir: Path, paper_dir: Path, figures_dir: Path) -> dict:
     y = np.arange(len(attacks))
     show = [m for m in ("random_forest", "hist_gradient_boosting", "tabular_transformer", "one_class_svm") if m in models]
     height = 0.8 / len(show)
-    colors = {"random_forest": "#1f77b4", "hist_gradient_boosting": "#2ca02c",
+    colors = {"random_forest": "#1f6fb2", "hist_gradient_boosting": "#2ca02c",
               "tabular_transformer": "#9467bd", "one_class_svm": "#d62728"}
     for k, m in enumerate(show):
         ax[1].barh(y + k * height, [_auroc(folds[a], m) for a in attacks], height,
@@ -191,7 +191,7 @@ def write_report(results_dir: Path, paper_dir: Path, figures_dir: Path) -> dict:
     ax[1].set_yticks(y + height * (len(show) - 1) / 2, [SHORT[a] for a in attacks], fontsize=9)
     ax[1].invert_yaxis()
     ax[1].set_xlim(0, 1)
-    ax[1].set_xlabel("AUROC on the held-out attack")
+    ax[1].set_xlabel("AUROC on the held-out attack (0 to 1)")
     ax[1].set_title("(b) Leave-one-attack-out, trained on the other 14", fontsize=11)
     ax[1].legend(fontsize=9, loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=len(show), frameon=False)
     fig.tight_layout()
