@@ -37,7 +37,7 @@ def write_report(results_dir: Path, out_dir: Path) -> dict:
         configs.append((label, blocks, h2 if area == "highway_2" else None))
     lines = [r"\begin{tabular}{lrrrrrrrr}", r"\toprule",
              r"Training $\to$ test & \multicolumn{2}{c}{RF} & \multicolumn{2}{c}{HGB} & \multicolumn{2}{c}{TT} & Tree $<$0.6 & Rank $\rho$ \\",
-             r"& med. & $\geq$0.9 & med. & $\geq$0.9 & med. & $\geq$0.9 & & \\", r"\midrule"]
+             r"& med. & high & med. & high & med. & high & & \\", r"\midrule"]
     stats: dict = {}
     macros: dict[str, str] = {}
     tag = {0: "HH", 1: "HU", 2: "UH", 3: "JH", 4: "JU"}
