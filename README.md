@@ -33,6 +33,25 @@ python -m corridor_aiops.evaluation.multiattack_report --results-dir results --p
 
 Broadcasts whose receiver copies disagree on the attacker flag are excluded in this extension (`conflicts="drop"` in `veremi_events`); the default parser behavior still raises on such conflicts. Results are in `results/multi_attack_*.json` and `results/feature_signatures*.json`.
 
+## Cross-area runs and mechanism test
+
+Four further runs use the second InTAS area and test why four attacks stay undetected.
+
+```bash
+# highway 2 -> urban 2, all 15 attacks, 3 seeds
+python -m corridor_aiops.evaluation.urban_transfer --highway-dir <highway 2 dir> --urban-dir <urban 2 dir> --results-dir results
+python -m corridor_aiops.evaluation.urban_report --results-dir results
+# exploratory: urban 2 -> highway 2, and both areas -> each area (1 seed, urban 2 training senders sampled at 1/16)
+python -m corridor_aiops.evaluation.cross_area --train urban_2=<urban 2 dir> --test highway_2=<highway 2 dir> --train-seeds 1 --subsample urban_2=0.0625 --out ca_u2_to_h2.json
+python -m corridor_aiops.evaluation.cross_area --train highway_2=<highway 2 dir> --train urban_2=<urban 2 dir> --test highway_2=<highway 2 dir> --test urban_2=<urban 2 dir> --train-seeds 1 --subsample urban_2=0.0625 --out ca_joint_h2u2.json
+python -m corridor_aiops.evaluation.cross_area_report --results-dir results
+# consistency checks on the raw records of the four missed attacks and three controls
+python -m corridor_aiops.evaluation.mechanism --data-dir <highway 2 dir> --out results/mech_north.json
+python -m corridor_aiops.evaluation.mechanism_report --json results/mech_north.json --out-dir results
+```
+
+Results are in `results/urban_transfer.json`, `results/ca_*.json`, `results/mech_north.json` and `results/reproduction_audit_15attack.json`. The last file compares a rerun of the fifteen-attack experiments from a fresh clone with the stored values.
+
 ## Evidence status
 
 | Item | Status | Where it is recorded |

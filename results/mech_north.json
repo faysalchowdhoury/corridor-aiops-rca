@@ -1,0 +1,222 @@
+{
+  "convention": "north",
+  "attacks": {
+    "constantPositionOffset": {
+      "pairs": 18162,
+      "attacker_pairs": 3617,
+      "features": {
+        "latency_ms": {
+          "auroc": 0.5024102123456772,
+          "benign_median": 1.4467999999396852,
+          "attacker_median": 1.4532679997500964
+        },
+        "heading_vs_motion": {
+          "auroc": 0.5379224457353433,
+          "benign_median": 2.0111989472548544,
+          "attacker_median": 1.665042692937817
+        },
+        "speed_vs_motion": {
+          "auroc": 0.5119290489992591,
+          "benign_median": 0.08889936089640393,
+          "attacker_median": 0.09214823969498553
+        },
+        "accel_vs_dspeed": {
+          "auroc": 0.5497233044407672,
+          "benign_median": 4.979536753779712e-05,
+          "attacker_median": 3.428828916618443e-05
+        },
+        "rx_distance_step": {
+          "auroc": 0.5162335569599765,
+          "benign_median": 46.10436572035604,
+          "attacker_median": 44.127319574838694
+        }
+      }
+    },
+    "positionMirroring": {
+      "pairs": 18162,
+      "attacker_pairs": 3526,
+      "features": {
+        "latency_ms": {
+          "auroc": 0.5163376883114186,
+          "benign_median": 1.4515134989778744,
+          "attacker_median": 1.432453999768768
+        },
+        "heading_vs_motion": {
+          "auroc": 0.5479262258209627,
+          "benign_median": 1.945714420782906,
+          "attacker_median": 2.446387590692666
+        },
+        "speed_vs_motion": {
+          "auroc": 0.66294757702784,
+          "benign_median": 0.08881023774079111,
+          "attacker_median": 0.16941470939369727
+        },
+        "accel_vs_dspeed": {
+          "auroc": 0.5210745204832194,
+          "benign_median": 4.780377716162576e-05,
+          "attacker_median": 4.38661464157164e-05
+        },
+        "rx_distance_step": {
+          "auroc": 0.5257317600235754,
+          "benign_median": 44.61778133383453,
+          "attacker_median": 51.97587086056775
+        }
+      }
+    },
+    "reversedHeading": {
+      "pairs": 18162,
+      "attacker_pairs": 3305,
+      "features": {
+        "latency_ms": {
+          "auroc": 0.508242481500644,
+          "benign_median": 1.450114999897778,
+          "attacker_median": 1.4394500012713252
+        },
+        "heading_vs_motion": {
+          "auroc": 0.9998618779889223,
+          "benign_median": 1.9899743632510365,
+          "attacker_median": 178.3041489846463
+        },
+        "speed_vs_motion": {
+          "auroc": 0.528039218461588,
+          "benign_median": 0.09193994803496963,
+          "attacker_median": 0.0798244567780646
+        },
+        "accel_vs_dspeed": {
+          "auroc": 0.5086285218121278,
+          "benign_median": 4.6965581141478197e-05,
+          "attacker_median": 4.6586353128930114e-05
+        },
+        "rx_distance_step": {
+          "auroc": 0.5204042532760883,
+          "benign_median": 44.9255443085425,
+          "attacker_median": 51.89264944417215
+        }
+      }
+    },
+    "timeDelayAttack": {
+      "pairs": 18162,
+      "attacker_pairs": 3352,
+      "features": {
+        "latency_ms": {
+          "auroc": 0.5037878461305414,
+          "benign_median": 1.448674499442859,
+          "attacker_median": 1.444233500478731
+        },
+        "heading_vs_motion": {
+          "auroc": 0.5030996807405119,
+          "benign_median": 1.9225312490349609,
+          "attacker_median": 1.9202360830859106
+        },
+        "speed_vs_motion": {
+          "auroc": 0.5171679378733649,
+          "benign_median": 0.09052638265899127,
+          "attacker_median": 0.08539541567130549
+        },
+        "accel_vs_dspeed": {
+          "auroc": 0.5322766175856796,
+          "benign_median": 4.534569559311308e-05,
+          "attacker_median": 5.3823239148265145e-05
+        },
+        "rx_distance_step": {
+          "auroc": 0.5025766712487048,
+          "benign_median": 45.703642183733635,
+          "attacker_median": 47.09652995493249
+        }
+      }
+    },
+    "randomPositionOffset": {
+      "pairs": 18162,
+      "attacker_pairs": 3497,
+      "features": {
+        "latency_ms": {
+          "auroc": 0.5064019317712392,
+          "benign_median": 1.4465949998339056,
+          "attacker_median": 1.4557510003214702
+        },
+        "heading_vs_motion": {
+          "auroc": 0.9677527684365139,
+          "benign_median": 1.923047646144596,
+          "attacker_median": 63.06031617059938
+        },
+        "speed_vs_motion": {
+          "auroc": 0.9990071856438051,
+          "benign_median": 0.09061073698853761,
+          "attacker_median": 69.14934253858307
+        },
+        "accel_vs_dspeed": {
+          "auroc": 0.5160508822476155,
+          "benign_median": 4.6180819445851284e-05,
+          "attacker_median": 4.979536753779712e-05
+        },
+        "rx_distance_step": {
+          "auroc": 0.5151199396375111,
+          "benign_median": 45.86081909381187,
+          "attacker_median": 44.881798405463
+        }
+      }
+    },
+    "dosAttack": {
+      "pairs": 25556,
+      "attacker_pairs": 10846,
+      "features": {
+        "latency_ms": {
+          "auroc": 0.5082938250644051,
+          "benign_median": 1.4463984998656088,
+          "attacker_median": 1.4498999989882577
+        },
+        "heading_vs_motion": {
+          "auroc": 0.8264093227765734,
+          "benign_median": 1.8851500059764703,
+          "attacker_median": 54.284387277506994
+        },
+        "speed_vs_motion": {
+          "auroc": 0.9379522636483102,
+          "benign_median": 0.08870377196340407,
+          "attacker_median": 12.958887014942594
+        },
+        "accel_vs_dspeed": {
+          "auroc": 0.9370408950070784,
+          "benign_median": 4.559392987957267e-05,
+          "attacker_median": 0.3816655900178182
+        },
+        "rx_distance_step": {
+          "auroc": 0.5702424136288862,
+          "benign_median": 45.7250883200362,
+          "attacker_median": 102.9856672695986
+        }
+      }
+    },
+    "suddenStop": {
+      "pairs": 18162,
+      "attacker_pairs": 1646,
+      "features": {
+        "latency_ms": {
+          "auroc": 0.5005800553651425,
+          "benign_median": 1.4483879995168536,
+          "attacker_median": 1.4446864997808007
+        },
+        "heading_vs_motion": {
+          "auroc": 0.8915219025298905,
+          "benign_median": 1.9348906848051683,
+          "attacker_median": 127.55980701877627
+        },
+        "speed_vs_motion": {
+          "auroc": 0.9359743061479909,
+          "benign_median": 0.09010191137093226,
+          "attacker_median": 0.0
+        },
+        "accel_vs_dspeed": {
+          "auroc": 0.893332217780939,
+          "benign_median": 4.6847192300525364e-05,
+          "attacker_median": 0.0
+        },
+        "rx_distance_step": {
+          "auroc": 0.9469451288003209,
+          "benign_median": 45.95208003161933,
+          "attacker_median": 0.0
+        }
+      }
+    }
+  }
+}

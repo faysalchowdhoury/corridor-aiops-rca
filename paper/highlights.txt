@@ -4,4 +4,4 @@ How does this work link to systems science?
 
 What are the main findings and implications?
 - Detectors that score above 0.98 AUROC within an attack type do not reliably transfer to unseen attack types.
-- Across 15 highway attacks, random forest reaches a median AUROC of 0.899 on a held-out attack, but position, heading, and timing attacks stay near chance.
+- Across 15 attacks, random forest reaches a median held-out AUROC of 0.899 on highway 2 and 0.948 on urban 2, but position, heading, and timing attacks stay near chance.

@@ -339,14 +339,21 @@ def build_representation(
 ) -> Representation:
     """Select columns and window length, then robust-scale on benign training rows only."""
     columns = [table.feature_names.index(name) for name in config.feature_names]
-    values = table.values[:, -config.window :, :][:, :, columns]
     feature_mask = table.feature_mask[:, -config.window :, :][:, :, columns]
     step_mask = table.step_mask[:, -config.window :]
     medians, scales = _fit_robust_transform(
-        values[benign_fit_rows, -1].astype(float), feature_mask[benign_fit_rows, -1]
+        table.values[benign_fit_rows, -1, :][:, columns].astype(float), feature_mask[benign_fit_rows, -1]
     )
-    normalized = ((values - medians) / scales).astype(np.float32)
-    normalized[~feature_mask] = 0.0
+    # Normalize in row chunks: the same float64 arithmetic per element as one pass over the whole
+    # table, but without holding float64 copies of the full table (identical float32 output).
+    rows = len(table.values)
+    normalized = np.empty((rows, feature_mask.shape[1], feature_mask.shape[2]), dtype=np.float32)
+    for start in range(0, rows, 200_000):
+        stop = min(start + 200_000, rows)
+        chunk = table.values[start:stop, -config.window :, :][:, :, columns]
+        block = ((chunk - medians) / scales).astype(np.float32)
+        block[~feature_mask[start:stop]] = 0.0
+        normalized[start:stop] = block
     if not config.use_masks:
         feature_mask = np.ones_like(feature_mask)
         step_mask = np.ones_like(step_mask)

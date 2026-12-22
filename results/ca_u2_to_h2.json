@@ -1,0 +1,2370 @@
+{
+  "dataset": "VeReMi NextGen InTAS cross-area leave-one-attack-out",
+  "train_areas": [
+    "urban_2"
+  ],
+  "test_areas": [
+    "highway_2"
+  ],
+  "attacks": [
+    "accelerationMultiplication",
+    "constantPositionOffset",
+    "constantSpeedOffset",
+    "dataReplay",
+    "dosAttack",
+    "feignedBraking",
+    "positionMirroring",
+    "randomPositionOffset",
+    "randomSpeedOffset",
+    "reversedHeading",
+    "suddenConstantSpeed",
+    "suddenStop",
+    "timeDelayAttack",
+    "trafficCongestionSybil",
+    "zeroSpeedReport"
+  ],
+  "messages_per_archive": {
+    "highway_2": {
+      "accelerationMultiplication": 18892,
+      "constantPositionOffset": 18892,
+      "constantSpeedOffset": 18892,
+      "dataReplay": 18892,
+      "dosAttack": 26286,
+      "feignedBraking": 18892,
+      "positionMirroring": 18892,
+      "randomPositionOffset": 18892,
+      "randomSpeedOffset": 18892,
+      "reversedHeading": 18882,
+      "suddenConstantSpeed": 18820,
+      "suddenStop": 18604,
+      "timeDelayAttack": 18892,
+      "trafficCongestionSybil": 35687,
+      "zeroSpeedReport": 18884
+    },
+    "urban_2": {
+      "accelerationMultiplication": 121694,
+      "constantPositionOffset": 121694,
+      "constantSpeedOffset": 121694,
+      "dataReplay": 121694,
+      "dosAttack": 171988,
+      "feignedBraking": 121694,
+      "positionMirroring": 121694,
+      "randomPositionOffset": 121694,
+      "randomSpeedOffset": 121694,
+      "reversedHeading": 121677,
+      "suddenConstantSpeed": 121483,
+      "suddenStop": 120833,
+      "timeDelayAttack": 121694,
+      "trafficCongestionSybil": 232579,
+      "zeroSpeedReport": 121681
+    }
+  },
+  "dropped_conflicting_label_broadcasts": {
+    "highway_2": {
+      "accelerationMultiplication": 0,
+      "constantPositionOffset": 0,
+      "constantSpeedOffset": 0,
+      "dataReplay": 0,
+      "dosAttack": 0,
+      "feignedBraking": 0,
+      "positionMirroring": 0,
+      "randomPositionOffset": 0,
+      "randomSpeedOffset": 0,
+      "reversedHeading": 10,
+      "suddenConstantSpeed": 72,
+      "suddenStop": 288,
+      "timeDelayAttack": 0,
+      "trafficCongestionSybil": 0,
+      "zeroSpeedReport": 8
+    },
+    "urban_2": {
+      "accelerationMultiplication": 0,
+      "constantPositionOffset": 0,
+      "constantSpeedOffset": 0,
+      "dataReplay": 0,
+      "dosAttack": 0,
+      "feignedBraking": 0,
+      "positionMirroring": 0,
+      "randomPositionOffset": 0,
+      "randomSpeedOffset": 0,
+      "reversedHeading": 32,
+      "suddenConstantSpeed": 372,
+      "suddenStop": 1495,
+      "timeDelayAttack": 0,
+      "trafficCongestionSybil": 0,
+      "zeroSpeedReport": 27
+    }
+  },
+  "protocol": {
+    "training_seeds": [
+      42
+    ],
+    "epochs": 5,
+    "fit_sender_subsample": {
+      "urban_2": 0.0625
+    },
+    "bootstrap_samples": 500,
+    "rule": "fit/validation: other attacks, official train/validation splits of the training areas, all senders; test: held-out attack, official test split of each test area"
+  },
+  "folds": {
+    "accelerationMultiplication": {
+      "status": "EVALUABLE",
+      "fit_records": {
+        "train": 97655,
+        "validation": 23659
+      },
+      "train_attack_types": 14,
+      "areas": {
+        "highway_2": {
+          "records": 18892,
+          "test_attackers": 1740,
+          "test_senders": 476,
+          "models": {
+            "isolation_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.6191508111382741
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.6191508111382741,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.5840390380776891,
+                0.651491286166304,
+                500
+              ]
+            },
+            "one_class_svm": {
+              "per_seed": [
+                {
+                  "auroc": 0.48886445667674555
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.48886445667674555,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.45212331774926817,
+                0.5269139514442863,
+                500
+              ]
+            },
+            "logistic_regression": {
+              "per_seed": [
+                {
+                  "auroc": 0.4789177931731429
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.4789177931731429,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.44880944552026947,
+                0.5096745525443309,
+                500
+              ]
+            },
+            "random_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.7092062920848344
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.7092062920848344,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.6857492302199428,
+                0.731441864604989,
+                500
+              ]
+            },
+            "hist_gradient_boosting": {
+              "per_seed": [
+                {
+                  "auroc": 0.5641201656051638
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.5641201656051638,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.5236687644088793,
+                0.6105486039726392,
+                500
+              ]
+            },
+            "supervised_mlp": {
+              "per_seed": [
+                {
+                  "auroc": 0.5940863771122834
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.5940863771122834,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.5524234046097268,
+                0.6351879714230034,
+                500
+              ]
+            },
+            "tabular_transformer": {
+              "per_seed": [
+                {
+                  "auroc": 0.6579809566124121
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.6579809566124121,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.6271537007789844,
+                0.6849771970505196,
+                500
+              ]
+            }
+          }
+        }
+      }
+    },
+    "constantPositionOffset": {
+      "status": "EVALUABLE",
+      "fit_records": {
+        "train": 97655,
+        "validation": 23659
+      },
+      "train_attack_types": 14,
+      "areas": {
+        "highway_2": {
+          "records": 18892,
+          "test_attackers": 3760,
+          "test_senders": 476,
+          "models": {
+            "isolation_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.5113066978672786
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.5113066978672786,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.461139077024999,
+                0.5586400835221919,
+                500
+              ]
+            },
+            "one_class_svm": {
+              "per_seed": [
+                {
+                  "auroc": 0.5475885962396162
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.5475885962396162,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.5134700184898846,
+                0.5797622891729944,
+                500
+              ]
+            },
+            "logistic_regression": {
+              "per_seed": [
+                {
+                  "auroc": 0.4734613943397393
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.4734613943397393,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.42713642025408916,
+                0.5158804179358082,
+                500
+              ]
+            },
+            "random_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.48770839660631826
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.48770839660631826,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.449078981024414,
+                0.5291625249224541,
+                500
+              ]
+            },
+            "hist_gradient_boosting": {
+              "per_seed": [
+                {
+                  "auroc": 0.5166494862936654
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.5166494862936654,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.4812090965673847,
+                0.5555634010400846,
+                500
+              ]
+            },
+            "supervised_mlp": {
+              "per_seed": [
+                {
+                  "auroc": 0.5081698341825974
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.5081698341825974,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.47957467912548557,
+                0.5378058251818197,
+                500
+              ]
+            },
+            "tabular_transformer": {
+              "per_seed": [
+                {
+                  "auroc": 0.5154330543697729
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.5154330543697729,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.48575676672599744,
+                0.5434442125412449,
+                500
+              ]
+            }
+          }
+        }
+      }
+    },
+    "constantSpeedOffset": {
+      "status": "EVALUABLE",
+      "fit_records": {
+        "train": 97655,
+        "validation": 23659
+      },
+      "train_attack_types": 14,
+      "areas": {
+        "highway_2": {
+          "records": 18892,
+          "test_attackers": 3912,
+          "test_senders": 476,
+          "models": {
+            "isolation_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.5118566831439876
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.5118566831439876,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.466639882796566,
+                0.5530468161933305,
+                500
+              ]
+            },
+            "one_class_svm": {
+              "per_seed": [
+                {
+                  "auroc": 0.5180266940788126
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.5180266940788126,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.48689703866507794,
+                0.5533384218337988,
+                500
+              ]
+            },
+            "logistic_regression": {
+              "per_seed": [
+                {
+                  "auroc": 0.557590642328831
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.557590642328831,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.47192240955320963,
+                0.6484269262161216,
+                500
+              ]
+            },
+            "random_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.7011418257745161
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.7011418257745161,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.6680241545738467,
+                0.7327310528372692,
+                500
+              ]
+            },
+            "hist_gradient_boosting": {
+              "per_seed": [
+                {
+                  "auroc": 0.5702095892683087
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.5702095892683087,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.5184117366691469,
+                0.6247501860642121,
+                500
+              ]
+            },
+            "supervised_mlp": {
+              "per_seed": [
+                {
+                  "auroc": 0.5883068017069795
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.5883068017069795,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.5087031873314333,
+                0.6731702553323939,
+                500
+              ]
+            },
+            "tabular_transformer": {
+              "per_seed": [
+                {
+                  "auroc": 0.6377087138679793
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.6377087138679793,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.583721071184524,
+                0.6889348261698374,
+                500
+              ]
+            }
+          }
+        }
+      }
+    },
+    "dataReplay": {
+      "status": "EVALUABLE",
+      "fit_records": {
+        "train": 97655,
+        "validation": 23659
+      },
+      "train_attack_types": 14,
+      "areas": {
+        "highway_2": {
+          "records": 18892,
+          "test_attackers": 3280,
+          "test_senders": 476,
+          "models": {
+            "isolation_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.5983753019097254
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.5983753019097254,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.5676627205719106,
+                0.627852436308687,
+                500
+              ]
+            },
+            "one_class_svm": {
+              "per_seed": [
+                {
+                  "auroc": 0.5413900072177124
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.5413900072177124,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.5129306025846104,
+                0.5719333724576637,
+                500
+              ]
+            },
+            "logistic_regression": {
+              "per_seed": [
+                {
+                  "auroc": 0.8195290872249614
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.8195290872249614,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.7925335018587347,
+                0.8427073522132497,
+                500
+              ]
+            },
+            "random_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.8564200829724476
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.8564200829724476,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.8368343870890333,
+                0.8710035978935478,
+                500
+              ]
+            },
+            "hist_gradient_boosting": {
+              "per_seed": [
+                {
+                  "auroc": 0.5202880503896316
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.5202880503896316,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.48120271524655966,
+                0.5603810056605633,
+                500
+              ]
+            },
+            "supervised_mlp": {
+              "per_seed": [
+                {
+                  "auroc": 0.8770017044424864
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.8770017044424864,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.8518566028451713,
+                0.8964157666666621,
+                500
+              ]
+            },
+            "tabular_transformer": {
+              "per_seed": [
+                {
+                  "auroc": 0.6515765604788062
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.6515765604788062,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.6174269159190131,
+                0.6801956344864054,
+                500
+              ]
+            }
+          }
+        }
+      }
+    },
+    "dosAttack": {
+      "status": "EVALUABLE",
+      "fit_records": {
+        "train": 96156,
+        "validation": 23119
+      },
+      "train_attack_types": 14,
+      "areas": {
+        "highway_2": {
+          "records": 26286,
+          "test_attackers": 10993,
+          "test_senders": 476,
+          "models": {
+            "isolation_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.7954125161557397
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.7954125161557397,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.768940835691226,
+                0.8182576098653412,
+                500
+              ]
+            },
+            "one_class_svm": {
+              "per_seed": [
+                {
+                  "auroc": 0.9937026111662969
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.9937026111662969,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.9922009881906388,
+                0.9949466700276599,
+                500
+              ]
+            },
+            "logistic_regression": {
+              "per_seed": [
+                {
+                  "auroc": 0.3395281253178424
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.3395281253178424,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.2793753827055613,
+                0.39245682506200075,
+                500
+              ]
+            },
+            "random_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.9534551477920754
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.9534551477920754,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.9469772008822682,
+                0.958176744123652,
+                500
+              ]
+            },
+            "hist_gradient_boosting": {
+              "per_seed": [
+                {
+                  "auroc": 0.7109070984098005
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.7109070984098005,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.6671640080788569,
+                0.7554957011574314,
+                500
+              ]
+            },
+            "supervised_mlp": {
+              "per_seed": [
+                {
+                  "auroc": 0.9986895681146825
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.9986895681146825,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.9979327436039087,
+                0.999318812502333,
+                500
+              ]
+            },
+            "tabular_transformer": {
+              "per_seed": [
+                {
+                  "auroc": 0.03448103249263995
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.03448103249263995,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.02709681963773274,
+                0.04326890588816744,
+                500
+              ]
+            }
+          }
+        }
+      }
+    },
+    "feignedBraking": {
+      "status": "EVALUABLE",
+      "fit_records": {
+        "train": 97655,
+        "validation": 23659
+      },
+      "train_attack_types": 14,
+      "areas": {
+        "highway_2": {
+          "records": 18892,
+          "test_attackers": 1579,
+          "test_senders": 476,
+          "models": {
+            "isolation_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.6050358545875921
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.6050358545875921,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.5712658677493642,
+                0.6377321506994456,
+                500
+              ]
+            },
+            "one_class_svm": {
+              "per_seed": [
+                {
+                  "auroc": 0.4611406818987163
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.4611406818987163,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.43366951240610224,
+                0.4911847625978533,
+                500
+              ]
+            },
+            "logistic_regression": {
+              "per_seed": [
+                {
+                  "auroc": 0.6354526741135813
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.6354526741135813,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.601734426425005,
+                0.6656300067992755,
+                500
+              ]
+            },
+            "random_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.7877828098658288
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.7877828098658288,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.7643389351396076,
+                0.8102157264092588,
+                500
+              ]
+            },
+            "hist_gradient_boosting": {
+              "per_seed": [
+                {
+                  "auroc": 0.6613384378744779
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.6613384378744779,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.6139181914325965,
+                0.70289134239691,
+                500
+              ]
+            },
+            "supervised_mlp": {
+              "per_seed": [
+                {
+                  "auroc": 0.6000808896966763
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.6000808896966763,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.567458871702538,
+                0.6326760762990841,
+                500
+              ]
+            },
+            "tabular_transformer": {
+              "per_seed": [
+                {
+                  "auroc": 0.7297822489457325
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.7297822489457325,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.7000788659672516,
+                0.7557555193253929,
+                500
+              ]
+            }
+          }
+        }
+      }
+    },
+    "positionMirroring": {
+      "status": "EVALUABLE",
+      "fit_records": {
+        "train": 97655,
+        "validation": 23659
+      },
+      "train_attack_types": 14,
+      "areas": {
+        "highway_2": {
+          "records": 18892,
+          "test_attackers": 3666,
+          "test_senders": 476,
+          "models": {
+            "isolation_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.4999835180139866
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.4999835180139866,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.4574921990405117,
+                0.5376461088236798,
+                500
+              ]
+            },
+            "one_class_svm": {
+              "per_seed": [
+                {
+                  "auroc": 0.47246492543800334
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.47246492543800334,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.4397276690292758,
+                0.5041891235821614,
+                500
+              ]
+            },
+            "logistic_regression": {
+              "per_seed": [
+                {
+                  "auroc": 0.48767208357886116
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.48767208357886116,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.4456077642589974,
+                0.5261011591485774,
+                500
+              ]
+            },
+            "random_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.5435353297461365
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.5435353297461365,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.5069163823643732,
+                0.5758166554850621,
+                500
+              ]
+            },
+            "hist_gradient_boosting": {
+              "per_seed": [
+                {
+                  "auroc": 0.47949882795164245
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.47949882795164245,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.43475862504447854,
+                0.5248879550402874,
+                500
+              ]
+            },
+            "supervised_mlp": {
+              "per_seed": [
+                {
+                  "auroc": 0.45980640187567867
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.45980640187567867,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.42296281507936623,
+                0.4975414278775956,
+                500
+              ]
+            },
+            "tabular_transformer": {
+              "per_seed": [
+                {
+                  "auroc": 0.54778727008794
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.54778727008794,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.5163164852762314,
+                0.5786016163147791,
+                500
+              ]
+            }
+          }
+        }
+      }
+    },
+    "randomPositionOffset": {
+      "status": "EVALUABLE",
+      "fit_records": {
+        "train": 97655,
+        "validation": 23659
+      },
+      "train_attack_types": 14,
+      "areas": {
+        "highway_2": {
+          "records": 18892,
+          "test_attackers": 3644,
+          "test_senders": 476,
+          "models": {
+            "isolation_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.6616550654499109
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.6616550654499109,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.6295862489565337,
+                0.6948371525262681,
+                500
+              ]
+            },
+            "one_class_svm": {
+              "per_seed": [
+                {
+                  "auroc": 0.7424272338032419
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.7424272338032419,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.7157085092003238,
+                0.7725525042556264,
+                500
+              ]
+            },
+            "logistic_regression": {
+              "per_seed": [
+                {
+                  "auroc": 0.9884980596688715
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.9884980596688715,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.9838889856587842,
+                0.9920804933742473,
+                500
+              ]
+            },
+            "random_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.9304535035384246
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.9304535035384246,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.9164816848657044,
+                0.9404247939012865,
+                500
+              ]
+            },
+            "hist_gradient_boosting": {
+              "per_seed": [
+                {
+                  "auroc": 0.6956249881217439
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.6956249881217439,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.6435592743284017,
+                0.7432814674710666,
+                500
+              ]
+            },
+            "supervised_mlp": {
+              "per_seed": [
+                {
+                  "auroc": 0.974748537318745
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.974748537318745,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.9668820638737322,
+                0.981009690416946,
+                500
+              ]
+            },
+            "tabular_transformer": {
+              "per_seed": [
+                {
+                  "auroc": 0.9606663608075716
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.9606663608075716,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.9444055073065385,
+                0.9740708072042749,
+                500
+              ]
+            }
+          }
+        }
+      }
+    },
+    "randomSpeedOffset": {
+      "status": "EVALUABLE",
+      "fit_records": {
+        "train": 97655,
+        "validation": 23659
+      },
+      "train_attack_types": 14,
+      "areas": {
+        "highway_2": {
+          "records": 18892,
+          "test_attackers": 3881,
+          "test_senders": 476,
+          "models": {
+            "isolation_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.6205601076774566
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.6205601076774566,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.5859101142167089,
+                0.657652943327971,
+                500
+              ]
+            },
+            "one_class_svm": {
+              "per_seed": [
+                {
+                  "auroc": 0.5784172685457101
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.5784172685457101,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.5482038058536046,
+                0.6126513371624873,
+                500
+              ]
+            },
+            "logistic_regression": {
+              "per_seed": [
+                {
+                  "auroc": 0.4633355190819355
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.4633355190819355,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.42411311460656387,
+                0.5051352505881783,
+                500
+              ]
+            },
+            "random_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.9219974406469353
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.9219974406469353,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.911597255542234,
+                0.9301508562937827,
+                500
+              ]
+            },
+            "hist_gradient_boosting": {
+              "per_seed": [
+                {
+                  "auroc": 0.719616917189526
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.719616917189526,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.680003972996803,
+                0.7595676726758439,
+                500
+              ]
+            },
+            "supervised_mlp": {
+              "per_seed": [
+                {
+                  "auroc": 0.7792119842168134
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.7792119842168134,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.7507541752427105,
+                0.8039391176190638,
+                500
+              ]
+            },
+            "tabular_transformer": {
+              "per_seed": [
+                {
+                  "auroc": 0.4123544220109925
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.4123544220109925,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.38336732828423803,
+                0.44176016097710596,
+                500
+              ]
+            }
+          }
+        }
+      }
+    },
+    "reversedHeading": {
+      "status": "EVALUABLE",
+      "fit_records": {
+        "train": 97655,
+        "validation": 23659
+      },
+      "train_attack_types": 14,
+      "areas": {
+        "highway_2": {
+          "records": 18882,
+          "test_attackers": 3442,
+          "test_senders": 476,
+          "models": {
+            "isolation_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.5462524988484223
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.5462524988484223,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.5013735980878004,
+                0.5959485710030368,
+                500
+              ]
+            },
+            "one_class_svm": {
+              "per_seed": [
+                {
+                  "auroc": 0.5219589127600834
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.5219589127600834,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.48613274562210024,
+                0.560131257742627,
+                500
+              ]
+            },
+            "logistic_regression": {
+              "per_seed": [
+                {
+                  "auroc": 0.4417559735272599
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.4417559735272599,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.39223457735906264,
+                0.4872380562931104,
+                500
+              ]
+            },
+            "random_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.5359294135533925
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.5359294135533925,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.49244076936208553,
+                0.5760785041025056,
+                500
+              ]
+            },
+            "hist_gradient_boosting": {
+              "per_seed": [
+                {
+                  "auroc": 0.48339572614126625
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.48339572614126625,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.4444920101698488,
+                0.5220913514410922,
+                500
+              ]
+            },
+            "supervised_mlp": {
+              "per_seed": [
+                {
+                  "auroc": 0.4811222068594895
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.4811222068594895,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.43958772436512056,
+                0.5231960953751222,
+                500
+              ]
+            },
+            "tabular_transformer": {
+              "per_seed": [
+                {
+                  "auroc": 0.4936545714625489
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.4936545714625489,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.4600856667348009,
+                0.5281639003759261,
+                500
+              ]
+            }
+          }
+        }
+      }
+    },
+    "suddenConstantSpeed": {
+      "status": "EVALUABLE",
+      "fit_records": {
+        "train": 97678,
+        "validation": 23659
+      },
+      "train_attack_types": 14,
+      "areas": {
+        "highway_2": {
+          "records": 18820,
+          "test_attackers": 565,
+          "test_senders": 476,
+          "models": {
+            "isolation_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.5115388437644675
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.5115388437644675,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.43486343687547,
+                0.5821187997709469,
+                500
+              ]
+            },
+            "one_class_svm": {
+              "per_seed": [
+                {
+                  "auroc": 0.40514297210365446
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.40514297210365446,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.3500501202095324,
+                0.4719920734431326,
+                500
+              ]
+            },
+            "logistic_regression": {
+              "per_seed": [
+                {
+                  "auroc": 0.7396972583581174
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.7396972583581174,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.6172798756019605,
+                0.8211480630752511,
+                500
+              ]
+            },
+            "random_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.9319563799952978
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.9319563799952978,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.9153132529055202,
+                0.9436137447089582,
+                500
+              ]
+            },
+            "hist_gradient_boosting": {
+              "per_seed": [
+                {
+                  "auroc": 0.7516989162867247
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.7516989162867247,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.6307986991901302,
+                0.8503302416112366,
+                500
+              ]
+            },
+            "supervised_mlp": {
+              "per_seed": [
+                {
+                  "auroc": 0.8699307014928629
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.8699307014928629,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.8194384048667567,
+                0.9045327580337178,
+                500
+              ]
+            },
+            "tabular_transformer": {
+              "per_seed": [
+                {
+                  "auroc": 0.9196143619277543
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.9196143619277543,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.8764537086965142,
+                0.947103120830344,
+                500
+              ]
+            }
+          }
+        }
+      }
+    },
+    "suddenStop": {
+      "status": "EVALUABLE",
+      "fit_records": {
+        "train": 97662,
+        "validation": 23692
+      },
+      "train_attack_types": 14,
+      "areas": {
+        "highway_2": {
+          "records": 18604,
+          "test_attackers": 1504,
+          "test_senders": 475,
+          "models": {
+            "isolation_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.41457483747044915
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.41457483747044915,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.3501191527222312,
+                0.4784570523552337,
+                500
+              ]
+            },
+            "one_class_svm": {
+              "per_seed": [
+                {
+                  "auroc": 0.5376698783750156
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.5376698783750156,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.464273737853939,
+                0.5958520431686845,
+                500
+              ]
+            },
+            "logistic_regression": {
+              "per_seed": [
+                {
+                  "auroc": 0.6444120551822821
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.6444120551822821,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.5874748280700034,
+                0.7001055455245341,
+                500
+              ]
+            },
+            "random_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.9501103878934928
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.9501103878934928,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.9440391695752859,
+                0.9555736597159894,
+                500
+              ]
+            },
+            "hist_gradient_boosting": {
+              "per_seed": [
+                {
+                  "auroc": 0.6917207913400523
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.6917207913400523,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.6093666845296373,
+                0.7723172922267485,
+                500
+              ]
+            },
+            "supervised_mlp": {
+              "per_seed": [
+                {
+                  "auroc": 0.609717867363444
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.609717867363444,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.557027385866341,
+                0.6697284977695087,
+                500
+              ]
+            },
+            "tabular_transformer": {
+              "per_seed": [
+                {
+                  "auroc": 0.3451270879992535
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.3451270879992535,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.2964702571957427,
+                0.4032191720697755,
+                500
+              ]
+            }
+          }
+        }
+      }
+    },
+    "timeDelayAttack": {
+      "status": "EVALUABLE",
+      "fit_records": {
+        "train": 97655,
+        "validation": 23659
+      },
+      "train_attack_types": 14,
+      "areas": {
+        "highway_2": {
+          "records": 18892,
+          "test_attackers": 3494,
+          "test_senders": 476,
+          "models": {
+            "isolation_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.504692493089112
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.504692493089112,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.46447323042326755,
+                0.5522484372920566,
+                500
+              ]
+            },
+            "one_class_svm": {
+              "per_seed": [
+                {
+                  "auroc": 0.4973054767481084
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.4973054767481084,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.4663220845771705,
+                0.5316296670041111,
+                500
+              ]
+            },
+            "logistic_regression": {
+              "per_seed": [
+                {
+                  "auroc": 0.4874453193952515
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.4874453193952515,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.43993928904986224,
+                0.5256653012709284,
+                500
+              ]
+            },
+            "random_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.5098065798954108
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.5098065798954108,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.4749865265104873,
+                0.5523870652202723,
+                500
+              ]
+            },
+            "hist_gradient_boosting": {
+              "per_seed": [
+                {
+                  "auroc": 0.4994910466817738
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.4994910466817738,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.4570378448789986,
+                0.5534424541567092,
+                500
+              ]
+            },
+            "supervised_mlp": {
+              "per_seed": [
+                {
+                  "auroc": 0.4886478800650075
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.4886478800650075,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.45364265662798253,
+                0.5251730017257029,
+                500
+              ]
+            },
+            "tabular_transformer": {
+              "per_seed": [
+                {
+                  "auroc": 0.521033487500105
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.521033487500105,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.48036134225428434,
+                0.5547008331885063,
+                500
+              ]
+            }
+          }
+        }
+      }
+    },
+    "trafficCongestionSybil": {
+      "status": "EVALUABLE",
+      "fit_records": {
+        "train": 90999,
+        "validation": 21787
+      },
+      "train_attack_types": 14,
+      "areas": {
+        "highway_2": {
+          "records": 35687,
+          "test_attackers": 16795,
+          "test_senders": 17258,
+          "models": {
+            "isolation_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.9730301987001592
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.9730301987001592,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.970557869899767,
+                0.9754679999071759,
+                500
+              ]
+            },
+            "one_class_svm": {
+              "per_seed": [
+                {
+                  "auroc": 0.6264301707258515
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.6264301707258515,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.6072980520262224,
+                0.6454753042762816,
+                500
+              ]
+            },
+            "logistic_regression": {
+              "per_seed": [
+                {
+                  "auroc": 0.7544337922577984
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.7544337922577984,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.7375223390828346,
+                0.7722580381609015,
+                500
+              ]
+            },
+            "random_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.6082272782656333
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.6082272782656333,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.5924543607296527,
+                0.6238554434742244,
+                500
+              ]
+            },
+            "hist_gradient_boosting": {
+              "per_seed": [
+                {
+                  "auroc": 0.8757141926496907
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.8757141926496907,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.8676213799258222,
+                0.8837770102218093,
+                500
+              ]
+            },
+            "supervised_mlp": {
+              "per_seed": [
+                {
+                  "auroc": 0.8337364636150887
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.8337364636150887,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.8179024024185156,
+                0.8495814900354167,
+                500
+              ]
+            },
+            "tabular_transformer": {
+              "per_seed": [
+                {
+                  "auroc": 0.249307434175439
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.249307434175439,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.2409742667996588,
+                0.25938917344098067,
+                500
+              ]
+            }
+          }
+        }
+      }
+    },
+    "zeroSpeedReport": {
+      "status": "EVALUABLE",
+      "fit_records": {
+        "train": 97655,
+        "validation": 23659
+      },
+      "train_attack_types": 14,
+      "areas": {
+        "highway_2": {
+          "records": 18884,
+          "test_attackers": 3599,
+          "test_senders": 476,
+          "models": {
+            "isolation_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.504037849717096
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.504037849717096,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.46679887693751104,
+                0.5403995702790457,
+                500
+              ]
+            },
+            "one_class_svm": {
+              "per_seed": [
+                {
+                  "auroc": 0.45854126782391397
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.45854126782391397,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.4286942559830932,
+                0.49183839934362794,
+                500
+              ]
+            },
+            "logistic_regression": {
+              "per_seed": [
+                {
+                  "auroc": 0.9459851230801127
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.9459851230801127,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.9269359371283412,
+                0.9628627046706413,
+                500
+              ]
+            },
+            "random_forest": {
+              "per_seed": [
+                {
+                  "auroc": 0.960250634808146
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.960250634808146,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.9539667367697658,
+                0.9658138714129034,
+                500
+              ]
+            },
+            "hist_gradient_boosting": {
+              "per_seed": [
+                {
+                  "auroc": 0.8311255180013566
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.8311255180013566,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.78986885614557,
+                0.8735384631902462,
+                500
+              ]
+            },
+            "supervised_mlp": {
+              "per_seed": [
+                {
+                  "auroc": 0.976579262785441
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.976579262785441,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.9592689441540406,
+                0.9902297416774154,
+                500
+              ]
+            },
+            "tabular_transformer": {
+              "per_seed": [
+                {
+                  "auroc": 0.9802380863437242
+                }
+              ],
+              "mean_std_across_training_seeds": {
+                "auroc": {
+                  "mean": 0.9802380863437242,
+                  "std": 0.0,
+                  "n_seeds": 1
+                }
+              },
+              "first_seed_cluster_bootstrap_auroc_95ci": [
+                0.9675229978313755,
+                0.9902046737649752,
+                500
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "models": [
+    "isolation_forest",
+    "one_class_svm",
+    "logistic_regression",
+    "random_forest",
+    "hist_gradient_boosting",
+    "supervised_mlp",
+    "tabular_transformer"
+  ]
+}

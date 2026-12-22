@@ -1,0 +1,19 @@
+{
+  "multi_attack_loao": {
+    "values": 3003,
+    "same_keys": true,
+    "numeric_values": 2310,
+    "bit_identical": 2308,
+    "max_abs_diff": 1.1102230246251565e-16,
+    "non_numeric_equal": true
+  },
+  "multi_attack_matrix": {
+    "values": 733,
+    "same_keys": true,
+    "numeric_values": 675,
+    "bit_identical": 668,
+    "max_abs_diff": 3.902889855744718e-07,
+    "non_numeric_equal": true
+  },
+  "note": "Fresh clone of the repository at commit 2e2032e, same data and settings; compared against the stored result JSON."
+}

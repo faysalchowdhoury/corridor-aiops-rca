@@ -1,0 +1,57 @@
+{
+  "Highway 2 $\\to$ highway 2 (3 seeds)": {
+    "CAHHMedianRF": "0.899",
+    "CAHHGeNinetyRF": "7",
+    "CAHHMedianHGB": "0.857",
+    "CAHHGeNinetyHGB": "7",
+    "CAHHMedianTT": "0.704",
+    "CAHHGeNinetyTT": "4",
+    "CAHHTreeLtSixty": "4",
+    "CAHHRho": "--",
+    "CAHHN": "15"
+  },
+  "Highway 2 $\\to$ urban 2 (3 seeds)": {
+    "CAHUMedianRF": "0.948",
+    "CAHUGeNinetyRF": "8",
+    "CAHUMedianHGB": "0.885",
+    "CAHUGeNinetyHGB": "7",
+    "CAHUMedianTT": "0.832",
+    "CAHUGeNinetyTT": "6",
+    "CAHUTreeLtSixty": "3",
+    "CAHURho": "0.89",
+    "CAHUN": "15"
+  },
+  "Urban 2 (1/16) $\\to$ highway 2 (1 seed)": {
+    "CAUHMedianRF": "0.788",
+    "CAUHGeNinetyRF": "6",
+    "CAUHMedianHGB": "0.661",
+    "CAUHGeNinetyHGB": "0",
+    "CAUHMedianTT": "0.548",
+    "CAUHGeNinetyTT": "3",
+    "CAUHTreeLtSixty": "4",
+    "CAUHRho": "0.75",
+    "CAUHN": "15"
+  },
+  "Both areas $\\to$ highway 2 (1 seed)": {
+    "CAJHMedianRF": "0.901",
+    "CAJHGeNinetyRF": "8",
+    "CAJHMedianHGB": "0.878",
+    "CAJHGeNinetyHGB": "7",
+    "CAJHMedianTT": "0.822",
+    "CAJHGeNinetyTT": "5",
+    "CAJHTreeLtSixty": "4",
+    "CAJHRho": "0.92",
+    "CAJHN": "15"
+  },
+  "Both areas $\\to$ urban 2 (1 seed)": {
+    "CAJUMedianRF": "0.945",
+    "CAJUGeNinetyRF": "8",
+    "CAJUMedianHGB": "0.890",
+    "CAJUGeNinetyHGB": "7",
+    "CAJUMedianTT": "0.870",
+    "CAJUGeNinetyTT": "7",
+    "CAJUTreeLtSixty": "3",
+    "CAJURho": "0.90",
+    "CAJUN": "15"
+  }
+}

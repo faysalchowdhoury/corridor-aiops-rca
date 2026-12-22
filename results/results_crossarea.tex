@@ -1,0 +1,13 @@
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Training $\to$ test & \multicolumn{2}{c}{RF} & \multicolumn{2}{c}{HGB} & \multicolumn{2}{c}{TT} & Tree $<$0.6 & Rank $\rho$ \\
+& med. & $\geq$0.9 & med. & $\geq$0.9 & med. & $\geq$0.9 & & \\
+\midrule
+Highway 2 $\to$ highway 2 (3 seeds) & 0.899 & 7 & 0.857 & 7 & 0.704 & 4 & 4 & -- \\
+Highway 2 $\to$ urban 2 (3 seeds) & 0.948 & 8 & 0.885 & 7 & 0.832 & 6 & 3 & 0.89 \\
+\midrule
+Urban 2 (1/16) $\to$ highway 2 (1 seed) & 0.788 & 6 & 0.661 & 0 & 0.548 & 3 & 4 & 0.75 \\
+Both areas $\to$ highway 2 (1 seed) & 0.901 & 8 & 0.878 & 7 & 0.822 & 5 & 4 & 0.92 \\
+Both areas $\to$ urban 2 (1 seed) & 0.945 & 8 & 0.890 & 7 & 0.870 & 7 & 3 & 0.90 \\
+\bottomrule
+\end{tabular}
